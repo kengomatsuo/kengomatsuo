@@ -7,6 +7,13 @@ This is the design language of **Kenneth Johannes Fang** (松尾賢吾 / *Matsuo
 
 This document describes the **grammar**, not any one page. `ui_kits/portfolio/` is one worked example of the grammar (a recreation of matsuokengo.com) — read it for *how the motion is wired*, not as the spec to copy.
 
+## Contents
+
+- Voice
+- Visual foundations: color, type, spacing and layout, backgrounds, cards, motion, hover and press, borders, imagery
+- Iconography
+- What's in this folder
+
 ---
 
 ## VOICE
