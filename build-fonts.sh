@@ -6,7 +6,7 @@
 #   actually used by the matching locale files, then converted to woff2.
 #
 # Source .ttf files live in the design skill; outputs are committed in fonts/
-# and shipped to gh-pages by deploy.sh.
+# and shipped to Cloudflare Pages by deploy.sh.
 #
 # Re-run this whenever you add or change JP/KR text in locales/ — the CJK
 # subset is glyph-exact, so new characters won't render until regenerated.

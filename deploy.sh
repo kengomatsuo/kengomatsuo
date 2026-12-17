@@ -2,7 +2,6 @@
 set -e
 
 DIST="_dist"
-REMOTE=$(git remote get-url origin)
 
 rm -rf "$DIST"
 mkdir -p "$DIST"
@@ -80,14 +79,10 @@ done
 # One svgo run over every file: a bunx start per file cost ~11 s each.
 find "$DIST" -name "*.svg" ! -name "stya-*" -print0 | xargs -0 bunx svgo --config svgo.config.js --quiet
 
-# Push to gh-pages
-cd "$DIST"
-git init -q
-git checkout -q -b gh-pages
-git add -A
-git commit -q -m "Deploy $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-git push --force "$REMOTE" gh-pages
-cd ..
+# Upload straight to the Cloudflare Pages project `kengomatsuo` (matsuokengo.com). Its git hook watches the old GitHub
+# repo, which stopped getting pushes when origin moved to GitLab, so a branch push never reached the site.
+CLOUDFLARE_ACCOUNT_ID=a1727a82ac81158c3badc1225786b9ef bunx wrangler pages deploy "$DIST" \
+  --project-name kengomatsuo --branch gh-pages --commit-hash "$(git rev-parse HEAD)" --commit-dirty=true
 rm -rf "$DIST"
 
 echo "Deployed."
