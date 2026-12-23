@@ -14,80 +14,7 @@ const LANG = (() => {
   return ["ja", "id", "ko"].includes(l) ? l : null;
 })();
 
-const loadingOverlay = document.getElementById("loading-overlay");
-const loadingText = document.getElementById("loading-text");
-const dotStates = ["Loading", "Loading.", "Loading..", "Loading..."];
-let dotIndex = 0;
-let dotInterval = null;
-
-const allImgs = Array.from(document.images);
-const totalImgs = allImgs.length;
-let loadedImgs = 0;
-const fill =
-  loadingOverlay && loadingOverlay.querySelector(".loading-bar-fill");
-
-function updateBar() {
-  if (!fill || !totalImgs) return;
-  fill.style.transition = "width 0.2s ease";
-  fill.style.width = (loadedImgs / totalImgs) * 100 + "%";
-}
-
-allImgs.forEach((img) => {
-  if (img.complete) {
-    loadedImgs++;
-  } else {
-    img.addEventListener(
-      "load",
-      () => {
-        loadedImgs++;
-        updateBar();
-      },
-      { once: true },
-    );
-    img.addEventListener(
-      "error",
-      () => {
-        loadedImgs++;
-        updateBar();
-      },
-      { once: true },
-    );
-  }
-});
-updateBar();
-
-setTimeout(() => {
-  if (loadingOverlay) {
-    loadingOverlay.classList.add("visible");
-    dotInterval = setInterval(() => {
-      dotIndex = (dotIndex + 1) % dotStates.length;
-      if (loadingText) loadingText.textContent = dotStates[dotIndex];
-    }, 400);
-  }
-}, 1000);
-
-window.addEventListener("load", () => {
-  if (loadingOverlay) {
-    clearInterval(dotInterval);
-    if (fill) {
-      fill.style.transition = "width 0.3s ease";
-      fill.style.width = "100%";
-    }
-    // Don't lift the overlay until the webfonts are parsed and ready, so no
-    // text is ever painted in a fallback font first.
-    const fontsReady =
-      (document.fonts && document.fonts.ready) || Promise.resolve();
-    fontsReady.then(() => {
-      setTimeout(() => {
-        loadingOverlay.classList.add("done");
-        loadingOverlay.addEventListener(
-          "transitionend",
-          () => loadingOverlay.remove(),
-          { once: true },
-        );
-      }, 300);
-    });
-  }
+document.addEventListener("DOMContentLoaded", () => {
   const localeReady = LANG ? import(`/locales/${LANG}.js`) : null;
   // alert("Locale ready:" + localeReady);
 
@@ -268,8 +195,6 @@ window.addEventListener("load", () => {
       orientationTargets.push(setTargetNorm);
     }
   });
-
-  document.body.classList.remove("loading");
 
   // Device-orientation highlight for mobile
   if (

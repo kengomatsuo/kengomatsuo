@@ -33,15 +33,7 @@
     />
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="loading">
-    <div id="loading-overlay">
-      <div class="loading-content">
-        <p class="loading-text" id="loading-text">Loading</p>
-        <div class="loading-bar-track">
-          <div class="loading-bar-fill"></div>
-        </div>
-      </div>
-    </div>
+  <body>
     <nav class="appear" style="--appear-y: -12px">
       <a href="#" class="nav-logo">MK</a>
       <ul class="nav-links">
@@ -281,8 +273,13 @@
                     srcset="/images/itinerary-id-dark-mode-icon.png"
                     media="(prefers-color-scheme: dark)"
                   />
+                  <source
+                    srcset="/images/itinerary-id-icon.webp"
+                    type="image/webp"
+                  />
                   <img
-                    src="/images/itinerary-id-icon.webp"
+                    src="/images/itinerary-id-icon.png"
+                    loading="lazy"
                     alt="Itinerary.id icon"
                     onerror="
                       this.onerror = null;
@@ -340,6 +337,7 @@
               <div class="card-image card-image--brand">
                 <img
                   src="/images/stya-wordmark-white.svg"
+                  loading="lazy"
                   alt="Stya"
                   width="132"
                   height="73"
@@ -378,6 +376,7 @@
                   />
                   <img
                     src="/emergency-dashboard/Preview-1.png"
+                    loading="lazy"
                     alt="Emergency Dashboard map"
                     onerror="
                       this.onerror = null;
@@ -431,6 +430,7 @@
                   />
                   <img
                     src="/courier-ops/Preview-1.png"
+                    loading="lazy"
                     alt="Courier Operations dashboard"
                     onerror="
                       this.onerror = null;
@@ -470,6 +470,7 @@
                   />
                   <img
                     src="/employee-events/Preview-1.png"
+                    loading="lazy"
                     alt="Employee Events app on a phone"
                     onerror="
                       this.onerror = null;
@@ -509,6 +510,7 @@
                   />
                   <img
                     src="/recycling-ops/Preview-4.png"
+                    loading="lazy"
                     alt="Recycling Operations dashboard"
                     onerror="
                       this.onerror = null;
@@ -553,6 +555,7 @@
                   />
                   <img
                     src="/itinerary-generator/Screenshot-1.png"
+                    loading="lazy"
                     alt="Itinerary Generator editor"
                     onerror="
                       this.onerror = null;
@@ -592,6 +595,7 @@
                   />
                   <img
                     src="/warehouse-ops/Preview-1.png"
+                    loading="lazy"
                     alt="Warehouse Ops stock dashboard"
                     onerror="
                       this.onerror = null;
@@ -631,6 +635,7 @@
                   />
                   <img
                     src="/mahjong-booking/Preview-1.png"
+                    loading="lazy"
                     alt="Mahjong Booking landing page"
                     onerror="
                       this.onerror = null;
@@ -670,6 +675,7 @@
                   />
                   <img
                     src="/course-school-erp/Preview-1.png"
+                    loading="lazy"
                     alt="Course School ERP screen"
                     onerror="
                       this.onerror = null;
@@ -709,6 +715,7 @@
                   />
                   <img
                     src="/parts-shop-cms/Preview-1.png"
+                    loading="lazy"
                     alt="Parts Shop CMS screen"
                     onerror="
                       this.onerror = null;
@@ -748,6 +755,7 @@
                   />
                   <img
                     src="/club-leaderboard/Preview-1.png"
+                    loading="lazy"
                     alt="Club Leaderboard standings"
                     onerror="
                       this.onerror = null;
