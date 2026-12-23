@@ -149,6 +149,10 @@ a {
 
 /* ── Nav ───────────────────────────────────────────── */
 
+.portfolio {
+  scroll-padding-top: var(--nav-h);
+}
+
 nav {
   position: sticky;
   top: 0;
@@ -191,11 +195,46 @@ nav.scrolled {
 }
 
 @media (max-width: 480px) {
-  .nav-links {
+  :root:not(.portfolio) .nav-links {
     gap: 1rem;
   }
-  .nav-links a {
+  :root:not(.portfolio) .nav-links a {
     font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .portfolio {
+    --nav-h: 89px;
+  }
+
+  .portfolio nav {
+    gap: 0.5rem;
+  }
+
+  .portfolio .nav-logo {
+    display: grid;
+    place-items: center;
+    flex: 0 0 2.25rem;
+    min-height: 44px;
+  }
+
+  .portfolio .nav-links {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  .portfolio .nav-links a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    font-size: 0.75rem;
+    line-height: 1.25;
+    text-align: center;
+    overflow-wrap: anywhere;
   }
 }
 
