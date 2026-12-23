@@ -105,7 +105,7 @@ const STRINGS = {
   "tag-pos": "Platform Kasir",
   "card-title-cutling": "Cutling",
   "cutling-desc":
-    "Manajer clipboard untuk iPhone, iPad, dan Mac. Cuplikan dan gambar yang disimpan bisa ditempel ke aplikasi apa pun.",
+    "Manajer clipboard untuk iPhone, iPad, dan Mac. Gunakan kembali teks dan gambar tersimpan lewat keyboard Cutling di kolom yang mendukungnya, atau lewat bar menu di Mac.",
   "card-link-website": "Situs web →",
   "card-link-app-store": "App Store →",
   "what-desc":
@@ -144,7 +144,7 @@ const STRINGS = {
   "leaderboard-desc":
     "Klasemen klub mahjong yang diisi staf setelah tiap permainan dan bisa dibaca siapa saja.",
   "undirect-desc":
-    "Ekstensi Safari yang mencegah halaman merebut klik, dan mencatat situs yang coba dibuka halaman itu.",
+    "Ekstensi Safari yang membantu memblokir pengalihan dan pop-up yang tidak diinginkan di situs tempat Anda mengaktifkannya. Lihat situs tujuan yang tercatat.",
   "learn-desc":
     "Situs belajar anak-anak dengan pelajaran video dan kuis, dilengkapi streak dan hadiah untuk mendorong kembali.",
   "card-link-play": "Mainkan →",

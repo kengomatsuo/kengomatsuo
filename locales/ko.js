@@ -155,7 +155,7 @@ const STRINGS = {
   "tag-pos": "POS 플랫폼",
   "card-title-cutling": "컷링",
   "cutling-desc":
-    "iPhone, iPad, Mac용 클립보드 관리 앱. 저장해 둔 스니펫과 이미지를 어느 앱에든 붙여 넣을 수 있다.",
+    "iPhone, iPad, Mac용 클립보드 관리 앱. 저장한 텍스트와 이미지를 iPhone과 iPad의 지원되는 입력란에서는 Cutling 키보드로, Mac에서는 메뉴 막대에서 다시 쓸 수 있다.",
   "card-link-website": "웹사이트 →",
   "card-link-app-store": "App Store →",
   "what-desc":
@@ -193,7 +193,7 @@ const STRINGS = {
   "leaderboard-desc":
     "마작 클럽의 순위표. 스태프가 대국이 끝날 때마다 입력하고 누구나 볼 수 있다.",
   "undirect-desc":
-    "클릭을 가로채는 페이지를 막는 사파리 확장 프로그램. 페이지가 보내려던 사이트도 목록으로 볼 수 있다.",
+    "켜 둔 사이트에서 원치 않는 리디렉션과 팝업을 차단하는 데 도움을 주는 Safari 확장 프로그램. 기록된 이동 대상도 확인할 수 있다.",
   "learn-desc":
     "동영상 강의와 퀴즈를 갖춘 어린이용 학습 사이트. 스트릭과 보상으로 지속을 유도.",
   "card-link-play": "플레이 →",

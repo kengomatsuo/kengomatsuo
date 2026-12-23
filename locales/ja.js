@@ -164,7 +164,7 @@ const STRINGS = {
   "tag-pos": "POSプラットフォーム",
   "card-title-cutling": "カットリング",
   "cutling-desc":
-    "iPhone・iPad・Mac向けのクリップボード管理アプリ。保存したスニペットや画像を、どのアプリにも貼り付けられる。",
+    "iPhone・iPad・Mac向けのクリップボード管理アプリ。保存したテキストや画像は、iPhone・iPadでは対応する入力欄でCutlingキーボードから、Macではメニューバーから使える。",
   "card-link-website": "ウェブサイト →",
   "card-link-app-store": "App Store →",
   "what-desc":
@@ -202,7 +202,7 @@ const STRINGS = {
   "leaderboard-desc":
     "麻雀クラブの成績表。スタッフが対局のあとに入力し、誰でも閲覧できる。",
   "undirect-desc":
-    "クリックを横取りするページを止める Safari 機能拡張。ページが飛ばそうとしたサイトも一覧で確認できる。",
+    "有効にしたサイトで、意図しないリダイレクトやポップアップを防ぐ Safari 機能拡張。記録された移動先も確認できる。",
   "learn-desc":
     "動画レッスンとクイズを備えた子ども向け学習サイト。ストリークと報酬で継続を促進。",
   "card-link-play": "プレイ →",
