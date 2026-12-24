@@ -75,6 +75,26 @@ find "$DIST" -name "*.png" | while IFS= read -r f; do
   fi
 done
 
+# Use the smaller screenshot when available. Keep published PNG URLs working.
+# Cloudflare must leave these public contact links as native mailto anchors.
+python3 - "$DIST" <<'PYCODE'
+import pathlib, re, sys
+
+dist = pathlib.Path(sys.argv[1])
+screenshots = re.compile(r'(<img\s+src=")((?:/|\./)(?:[^" ]*/)?(?:Preview|Screenshot)-[^" /]+)\.png(")')
+email = re.compile(r'<a\b[^>]*href="mailto:kenneth@matsuokengo\.com"[^>]*>.*?</a>', re.S)
+
+for page in dist.rglob("*.html"):
+    html = page.read_text(encoding="utf-8")
+    for match in screenshots.finditer(html):
+        src = match[2]
+        webp = (dist if src.startswith("/") else page.parent) / (src.lstrip("/") + ".webp")
+        if webp.is_file():
+            html = html.replace(match[0], f'{match[1]}{src}.webp{match[3]}')
+    html = email.sub(r'<!--email_off-->\g<0><!--/email_off-->', html)
+    page.write_text(html, encoding="utf-8")
+PYCODE
+
 # Minify SVGs
 # One svgo run over every file: a bunx start per file cost ~11 s each.
 find "$DIST" -name "*.svg" ! -name "stya-*" -print0 | xargs -0 bunx svgo --config svgo.config.js --quiet
