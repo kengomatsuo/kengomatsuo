@@ -2,6 +2,7 @@
 set -e
 
 DIST="_dist"
+INDEXNOW_KEY="d7ce4f4fe449416395bb2e9858f827e9"
 
 rm -rf "$DIST"
 mkdir -p "$DIST"
@@ -29,6 +30,7 @@ rm -f /tmp/_min.css /tmp/_min.js
 
 # Copy remaining assets
 cp favicon.svg favicon.ico favicon-192.png CNAME robots.txt 404.html _headers llms.txt BingSiteAuth.xml "$DIST/"
+printf '%s\n' "$INDEXNOW_KEY" > "$DIST/$INDEXNOW_KEY.txt"
 cp -r images itinerary-generator employee-events recycling-ops warehouse-ops \
       cutling undirect courier-ops mahjong-booking stya course-school-erp \
       parts-shop-cms emergency-dashboard club-leaderboard privacy locales "$DIST/"
