@@ -43,8 +43,8 @@
   --glow-border:#e0e0e0; --glow-highlight:#b6b6b6;
   --badge-progress-bg:#fef3c7; --badge-progress-text:#92400e;
   --radius:24px; --radius-sm:4px;
-  --font-sans:"Plus Jakarta Sans","IBM Plex Sans JP","IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
-  --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+  --font-sans:"Plus Jakarta Sans","IBM Plex Sans JP","IBM Plex Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
 }
 
 * { box-sizing:border-box; margin:0; padding:0; }

@@ -105,7 +105,7 @@
      graceful fallback before the webfonts arrive.
      ============================================================ */
   --font-sans: "Plus Jakarta Sans", "IBM Plex Sans JP", "IBM Plex Sans KR",
-               -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+               -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo,
                Consolas, "Liberation Mono", monospace;
 

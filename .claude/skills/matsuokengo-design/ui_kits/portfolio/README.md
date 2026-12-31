@@ -2,7 +2,7 @@
 
 A high-fidelity, interactive React recreation of **Kenneth Johannes Fang's** personal portfolio. Built by reading the original source (`kengomatsuo/kengomatsuo`: `index.html`, `style.css`, `script.js`, `locales/`), not from screenshots — so the motion is reproduced, not approximated.
 
-Open **`index.html`** to run it. It's a real page: scroll-in choreography, cursor-tracking conic glow borders, 3D card tilt, and a working **EN / 日本 language toggle** that re-types the hero alias, its sub-line and the section titles — the alias and "Client Work" heading retype through a simulated macOS **Live Conversion** IME (romaji → hiragana → kanji), exactly like the live site.
+To run it, serve the repo root (`python3 -m http.server`) and open `/.claude/skills/matsuokengo-design/ui_kits/portfolio/`; from `file://` Chrome refuses to load the `.jsx` files. It's a real page: scroll-in choreography, cursor-tracking conic glow borders, 3D card tilt, and a working **EN / 日本 language toggle** (the kit's own; the live site picks its language at load) that deletes and re-types the hero alias, its sub-line and the section titles — the alias and "Client Work" heading retype through a simulated macOS **Live Conversion** IME (romaji → hiragana → kanji), like the live site.
 
 ## Files
 
@@ -20,7 +20,7 @@ Open **`index.html`** to run it. It's a real page: scroll-in choreography, curso
 - **Nav** — sticky 54px bar, MK monogram, muted links (hover → ink), hairline border on scroll, EN/日本 pill toggle.
 - **Hero** — bilingual name + green alias + bio + two glow buttons (GitHub / Email). Retypes on locale change.
 - **GlowButton** — pill with the cursor-tracking conic border; text turns green on hover (no tilt).
-- **ProjectCard** — the signature card: 24px radius, conic glow border, icon tile (`--surface`) with text fallback, tag (inverts on hover), optional amber "In Progress" badge, one-line blurb, arrow links. 3D-tilts to the cursor and lifts on hover. Featured variant spans two columns with a 21:9 image.
+- **ProjectCard** — the signature card: 24px radius, conic glow border, icon tile (`--surface`) with text fallback, tag (inverts on hover), optional amber "In Progress" badge, one- or two-sentence blurb, arrow links. 3D-tilts to the cursor and lifts on hover. Featured variant spans two columns with a 21:9 image.
 - **Section** — titled band (optional `alt` background, optional `slim` grid). Auto-fill `minmax(250px,1fr)` / `minmax(210px,1fr)`.
 - **Research** — the IEEE publication block (left-border accent).
 - **BackToTop** — circular button that fades in past 300px.
@@ -33,4 +33,4 @@ Open **`index.html`** to run it. It's a real page: scroll-in choreography, curso
 
 ## What's intentionally simplified
 
-This is a UI kit, not the production app: the project cards' links are inert (`href="#"`), there's no device-orientation tilt, and only EN/JA are wired (the real site also does Korean & Indonesian). The visual + interaction fidelity is the point.
+This is a UI kit, not the production app: the project cards' links are inert (`href="#"`), there's no device-orientation tilt, the Certifications section and its nav item are left out, and only EN/JA are wired (the real site also does Korean & Indonesian). The visual + interaction fidelity is the point.

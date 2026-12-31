@@ -143,7 +143,7 @@ footer.mk-footer { border-top:1px solid var(--border); padding:1.75rem var(--pad
 
 /* ── Back to top ─────────────────────────── */
 #back-to-top {
-  position:fixed; bottom:2.5rem; right:var(--pad-x); width:2.75rem; height:2.75rem; border-radius:50%;
+  position:fixed; bottom:4rem; right:var(--pad-x); width:2.75rem; height:2.75rem; border-radius:50%;
   border:1px solid var(--border); background:var(--bg); color:var(--muted);
   display:flex; align-items:center; justify-content:center; z-index:99;
   opacity:0; transform:translateY(8px); pointer-events:none;

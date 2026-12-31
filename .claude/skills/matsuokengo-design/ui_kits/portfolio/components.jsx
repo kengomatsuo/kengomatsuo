@@ -122,15 +122,15 @@ function Section({ id, title, alt, slim, items, t, lang, imeKey }) {
   const titleRef = useRefC(null);
   const firstT = useRefC(true);
   useEffectC(() => {
-    if (firstT.current) { firstT.current = false; return; }
     const el = titleRef.current; if (!el) return;
+    if (firstT.current) { firstT.current = false; el.textContent = title; return; }
     if (lang === "ja" && imeKey && MK_DATA.ime[imeKey]) imeRetype(el, MK_DATA.ime[imeKey], title);
     else typeOut(el, title);
   }, [lang]);
   return (
     <section id={id} className={"band" + (alt ? " alt" : "")}>
       <div className="section-inner">
-        <h2 className="section-title appear" ref={(n)=>{ref.current=n; titleRef.current=n;}}>{title}</h2>
+        <h2 className="section-title appear" ref={(n)=>{ref.current=n; titleRef.current=n;}}></h2>
         <div className={"project-grid" + (slim ? " slim" : "")}>
           {items.map((p, i) => <ProjectCard key={p.title + lang} p={p} t={t} lang={lang} featured={p.featured} />)}
         </div>

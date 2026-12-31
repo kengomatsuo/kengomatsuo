@@ -81,6 +81,17 @@ function useAppear() {
   return ref;
 }
 
+/* removes the old text one character at a time, then types the new */
+function deleteThen(el, show, type) {
+  const rest = [...el.textContent];
+  const per = (280 + Math.random()*40) / Math.max(1, rest.length);
+  const del = () => {
+    if (!rest.length) return type();
+    rest.pop(); show(rest.join("")); setTimeout(del, per);
+  };
+  del();
+}
+
 /* ── IME retype: animates an element through Live-Conversion frames ── */
 function imeRetype(el, frames, finalText, onDone) {
   let i = 0;
@@ -101,7 +112,7 @@ function imeRetype(el, frames, finalText, onDone) {
     else if (comp && !romaji) delay = 28 + Math.random()*28;
     i++; setTimeout(step, delay);
   };
-  step();
+  deleteThen(el, show, step);
 }
 
 /* simple typewriter for non-IME strings */
@@ -112,7 +123,7 @@ function typeOut(el, target, onDone) {
     if (n < target.length) { n++; show(target.slice(0,n)); setTimeout(tick, per*(0.3+Math.random()*1.2)); }
     else { el.textContent = target; onDone && onDone(); }
   };
-  tick();
+  deleteThen(el, show, tick);
 }
 
 /* ── Icons (inline, currentColor — the brand's whole UI icon set) ── */

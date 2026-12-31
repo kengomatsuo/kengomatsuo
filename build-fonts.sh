@@ -120,6 +120,7 @@ open(out, "w").write(
     f'  <path fill="{FILL}" d="{pen.getCommands()}"/>\n</svg>\n'
 )
 PYEOF
+  cp "$ROOT/favicon.svg" "$SRC/../assets/favicon.svg"   # the design skill's copy
 fi
 
 echo
