@@ -72,7 +72,7 @@ The principles, not the exact frame counts (see the UI kit for rAF math):
 - **Scroll-in choreography.** Elements start `opacity:0, translateY(~18–36px)` and rise into place on a single `IntersectionObserver`, eased `cubic-bezier(0.16, 1, 0.3, 1)` over ~0.9s. Group a grid so it reveals as one, staggered ~0.1s per card.
 - **Staged entrance.** On load, reveal in sequence (e.g. nav → headline → subhead → buttons, ~60ms apart) rather than all at once.
 - **The glow sweep.** Card/button borders "power on" (glow 0→1 over ~0.7s) on first appearance, then continuously follow the mouse via rAF lerp loops that **stop themselves** when motion settles (no idle rAF).
-- **3D tilt** is pointer-driven on desktop, device-orientation-driven on mobile; disabled on `(hover: none)`.
+- **3D tilt** is pointer-driven where there is hover, device-orientation-driven on `(hover: none)`.
 - **No loading screen.** The entrance starts as soon as the page is parsed; images below the first card load lazily.
 - **The IME signature.** When the locale is ja/ko, strings can **delete and retype themselves** in the target language, simulating macOS Live Conversion (romaji → hiragana → kanji → confirm); Indonesian scrambles into place. The single most distinctive brand moment — use it where a language switch happens.
 - **Easing vocabulary:** `cubic-bezier(0.16, 1, 0.3, 1)` for entrances; `cubic-bezier(0.25, 0.46, 0.45, 0.94)` for image/tag transitions; plain `ease` for color/opacity micro-transitions (~0.15s). **No bounces, no springs, no infinite loops.** Always respect `prefers-reduced-motion`.
