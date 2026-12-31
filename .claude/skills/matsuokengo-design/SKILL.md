@@ -6,7 +6,7 @@ user-invocable: true
 
 ## What's here
 
-- `README.md` — full brand context: content + visual foundations, iconography, manifest.
+- `README.md` — full brand context: voice, visual foundations, iconography, print artifacts, manifest.
 - `colors_and_type.css` — color tokens (light + dark) and semantic type styles. Import first.
 - `fonts/` — the self-hosted brand fonts (Plus Jakarta Sans variable + IBM Plex Sans JP / KR). `colors_and_type.css` `@font-face`s these; ship the folder with the skill so type works offline.
 - `assets/` — the MK favicon (`favicon.svg`). The brand mark, nothing else.

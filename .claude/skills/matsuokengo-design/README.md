@@ -12,6 +12,7 @@ This document describes the **grammar**, not any one page. `ui_kits/portfolio/` 
 - Voice
 - Visual foundations: color, type, spacing and layout, backgrounds, cards, motion, hover and press, borders, imagery
 - Iconography
+- Static and print artifacts
 - What's in this folder
 
 ---
@@ -25,7 +26,7 @@ Plain, modest, concrete. Describe what a thing **is** and what it **does**, then
 - **Length:** Brutally short. Blurbs are one or two sentences (~15–35 words). Labels are one word where possible.
 - **Tone:** Understated confidence — let the work speak.
 - **Status:** Honest about state. Label unfinished work ("In Progress" amber badge, "Coming Soon"); never hide or oversell it.
-- **Punctuation:** Ampersands over "and" in tight labels. Action links end in a trailing arrow — `Visit →`, `Learn more →`. Em-dashes for appositives.
+- **Punctuation:** Ampersands over "and" in tight labels. Action links end in a trailing arrow — `Visit →`, `Learn more →`. No em dashes in prose: use commas, colons or parentheses. The middle dot (`·`) only separates names or labels, as in `Safari · iOS & macOS`.
 - **Emoji:** None. Ever. The only pictographic flourish is the `→` arrow on links.
 - **Bilingual by design:** quietly bilingual. English name with the Japanese alias 松尾賢吾 beneath it, in green. When localised, every string can retype itself in the target language (the IME signature, below). Respect both identities.
 
@@ -72,7 +73,7 @@ The principles, not the exact frame counts (see the UI kit for rAF math):
 - **Staged entrance.** On load, reveal in sequence (e.g. nav → headline → subhead → buttons, ~60ms apart) rather than all at once.
 - **The glow sweep.** Card/button borders "power on" (glow 0→1 over ~0.7s) on first appearance, then continuously follow the mouse via rAF lerp loops that **stop themselves** when motion settles (no idle rAF).
 - **3D tilt** is pointer-driven on desktop, device-orientation-driven on mobile; disabled on `(hover: none)`.
-- **Real loading states.** When there's media to load, show an honest preloader (a filling progress bar) rather than a fake spinner.
+- **No loading screen.** The entrance starts as soon as the page is parsed; images below the first card load lazily.
 - **The IME signature.** When the locale is ja/ko/id, strings can **delete and retype themselves** in the target language, simulating macOS Live Conversion (romaji → hiragana → kanji → confirm). The single most distinctive brand moment — use it where a language switch happens.
 - **Easing vocabulary:** `cubic-bezier(0.16, 1, 0.3, 1)` for entrances; `cubic-bezier(0.25, 0.46, 0.45, 0.94)` for image/tag transitions; plain `ease` for color/opacity micro-transitions (~0.15s). **No bounces, no springs, no infinite loops.** Always respect `prefers-reduced-motion`.
 
@@ -106,13 +107,45 @@ Almost icon-free by design — this is a text-and-mark language.
 
 ---
 
+## STATIC & PRINT ARTIFACTS
+
+The system is built for an animated, responsive, dark-mode website, but it also makes clean **static print artifacts**: posters, one-pagers, certificates, print-ready PDFs. When the target is print, take only the static layer and drop everything that depends on motion or a pointer.
+
+### What translates to print
+- **Keep:** the monochrome canvas, the single green accent used sparingly, Plus Jakarta Sans (self-hosted from `fonts/`, so it works fully offline), 24px-radius cards, hairline `--border` edges, uppercase eyebrow tags, generous whitespace.
+- **Drop:** conic glow borders, 3D tilt, scroll-in choreography, hover shadows. They are hover and pointer driven, so on paper they mean nothing. Cards rest as a 1px `--border` hairline with no shadow.
+- **Force light.** The system is `prefers-color-scheme` aware; print wants the light tokens. Set `<meta name="color-scheme" content="light">` and `color-scheme: light` so the dark block never applies.
+
+### HTML to PDF (verified path)
+Author the artifact as one static HTML file that links `colors_and_type.css`, then render with headless Chromium:
+
+```
+chromium --headless=new --disable-gpu --no-pdf-header-footer \
+  --virtual-time-budget=15000 --print-to-pdf=out.pdf "file://<abs>/poster.html"
+```
+
+- Set the page size in CSS, not flags: `@page { size: A3 portrait; margin: 0; }` plus a page box at exact mm (A3 portrait is 297mm by 420mm). Headless Chromium honours the CSS `@page` size.
+- Add `* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }` so backgrounds, the green accent, and card borders actually print.
+- `--virtual-time-budget` gives the self-hosted fonts time to load before the snapshot.
+- Keep it to one sheet: give the page box a fixed `height` and `overflow: hidden`, or content spills onto a second page.
+
+### Charts and figures (matplotlib)
+Brand the data graphics; never ship library defaults.
+- **Font:** register the self-hosted face with `fm.fontManager.addfont("fonts/PlusJakartaSans-VariableFont_wght.ttf")`, then set `font.family` to `"Plus Jakarta Sans"`.
+- **Palette:** ink `#111111`, muted `#737373`, the one accent green `#008760`, borders `#e6e6e6`. Neutral chrome: show only the left and bottom axes in the border grey, hide top and right.
+- **Reserve green for meaning.** Use it for the hero series or positive values only; everything else stays ink and grey. One green, used sparingly, the same as the page.
+- **Imagery may keep its colours.** A multi-class scatter (for example a per-class PCA) can use a fuller, muted categorical palette, the same way product logos keep their own colours on a neutral page: the chrome stays brand, the data carries hue.
+- **Oversize the type.** Print figures are usually scaled down, so set fonts large enough to stay legible at the final printed size.
+
+---
+
 ## What's in this folder
 
-- **`README.md`** — this file: the grammar (voice + visual foundations + iconography).
+- **`README.md`** — this file: the grammar (voice, visual foundations, iconography, print).
 - **`colors_and_type.css`** — color tokens (light + dark) and semantic type styles. Import first.
 - **`SKILL.md`** — front-matter so this system works as a downloadable skill.
 - **`fonts/`** — self-hosted brand fonts (Plus Jakarta Sans variable + italic; IBM Plex Sans JP / KR static 400/500/700). Wired into `colors_and_type.css` as one per-character `font-family` chain. Works offline, no CDN.
-- **`assets/`** — the `MK` favicon (`favicon.svg`). The brand mark and nothing else.
+- **`assets/`** — the `MK` favicon (`favicon.svg`). The brand mark and nothing else; product logos are in the site repo's `images/`.
 - **`preview/`** — design-system specimen cards (color, type, components, motion).
 - **`ui_kits/portfolio/`** — one worked example of the grammar: an interactive recreation of matsuokengo.com (glow cards, scroll-in, locale toggle, 3D tilt). Modular `*.jsx` components (Nav, Hero, ProjectCard, GlowBorder, SectionBand, Footer) + its own README on how the motion is wired. Treat it as a reference build, not the spec.
 

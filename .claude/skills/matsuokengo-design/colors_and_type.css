@@ -101,7 +101,7 @@
      Brand type: Plus Jakarta Sans (Latin) + IBM Plex Sans JP / KR.
      One font-family chain resolves per character — Latin uses Plus
      Jakarta Sans, Japanese uses Plex Sans JP, Korean uses Plex Sans KR,
-     automatically. Loaded via @import above; the native UI stack is the
+     automatically. Loaded by the @font-face rules above; the native UI stack is the
      graceful fallback before the webfonts arrive.
      ============================================================ */
   --font-sans: "Plus Jakarta Sans", "IBM Plex Sans JP", "IBM Plex Sans KR",

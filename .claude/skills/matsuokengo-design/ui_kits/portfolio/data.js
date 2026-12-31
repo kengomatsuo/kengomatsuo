@@ -1,5 +1,6 @@
 /* matsuokengo.com UI kit — content + localisation data.
-   Mirrors the real index.html copy and locales/ja.js strings. */
+   A sample of the site's copy: client work goes only under the names the site
+   shows, and the current copy is in the site repo's index.html and locales/ja.js. */
 window.MK_DATA = {
   en: {
     nav: { personal: "Personal", work: "Work", school: "School", research: "Research", contact: "Contact" },
@@ -10,7 +11,7 @@ window.MK_DATA = {
       github: "GitHub", email: "Email",
     },
     sections: { personal: "Personal", work: "Client Work", school: "School", research: "Research" },
-    links: { visit: "Visit →", website: "Website →", learnMore: "Learn more →", play: "Play →", liveDemo: "Live demo →", appStore: "App Store →", visitSite: "Visit site →", github: "GitHub →", comingSoon: "Coming soon" },
+    links: { visit: "Visit →", website: "Website →", learnMore: "Learn more →", play: "Play →", liveDemo: "Live demo →", appStore: "App Store →", github: "GitHub →", comingSoon: "Coming soon" },
     badge: { inProgress: "In Progress", comingSoon: "Coming Soon" },
     research: {
       title: "Client-Based Learning and Zero-Knowledge Proof Implementation in Social Media Recommendation Systems",
@@ -28,7 +29,7 @@ window.MK_DATA = {
       github: "GitHub", email: "メール",
     },
     sections: { personal: "個人", work: "クライアント案件", school: "学校", research: "研究" },
-    links: { visit: "サイトへ →", website: "ウェブサイト →", learnMore: "詳細を見る →", play: "プレイ →", liveDemo: "ライブデモ →", appStore: "App Store →", visitSite: "サイトへ →", github: "GitHub →", comingSoon: "近日公開" },
+    links: { visit: "サイトへ →", website: "ウェブサイト →", learnMore: "詳細を見る →", play: "プレイ →", liveDemo: "ライブデモ →", appStore: "App Store →", github: "GitHub →", comingSoon: "近日公開" },
     badge: { inProgress: "制作中", comingSoon: "近日公開" },
     research: {
       title: "Client-Based Learning and Zero-Knowledge Proof Implementation in Social Media Recommendation Systems",
@@ -47,9 +48,9 @@ window.MK_DATA = {
   projects: {
     personal: [
       { featured:true, icon:"cutling-icon.png", iconDark:"cutling-dark-mode-icon.png", tag:"iOS & macOS", title:"Cutling",
-        desc:"Native clipboard manager for iOS and macOS that saves your most-used snippets and images so you can paste them into any app through a built-in keyboard, no account needed.",
-        descJa:"iOSとmacOS向けのネイティブクリップボードマネージャー。よく使うスニペットや画像を保存し、内蔵キーボードからどのアプリにでも貼り付け可能。アカウント不要。",
-        actions:[{label:"appStore",accent:true},{label:"website",muted:true}] },
+        desc:"Clipboard manager for iPhone, iPad and Mac. Reuse saved text and images through the Cutling keyboard in supported fields on iPhone and iPad, or from the menu bar on Mac.",
+        descJa:"iPhone・iPad・Mac向けのクリップボード管理アプリ。保存したテキストや画像は、iPhone・iPadでは対応する入力欄でCutlingキーボードから、Macではメニューバーから使える。",
+        actions:[{label:"learnMore",accent:true},{label:"website",accent:true},{label:"appStore",accent:true}] },
       { placeholder:"comingSoon", tag:"iOS", badge:"inProgress", title:"What?",
         desc:"iOS app that streams your screen and overlays translations on top of the original text, fully offline.",
         descJa:"画面のストリーミング映像にテキストの翻訳をリアルタイムで重ね合わせるiOSアプリ。完全オフライン対応。",
@@ -57,31 +58,31 @@ window.MK_DATA = {
       { icon:"itinerary-id-icon.png", iconDark:"itinerary-id-dark-mode-icon.png", tag:"Web", title:"Itinerary.id",
         desc:"Travel itinerary planner built for Indonesian travelers.",
         descJa:"インドネシア旅行者向けに作られた旅程プランナー。",
-        actions:[{label:"visit",accent:true}] },
+        actions:[] },
     ],
     work: [
-      { icon:"txeexpress-icon.png", iconDark:"txeexpress-dark-mode-icon.png", tag:"Logistics PWA", title:"TXE Express",
-        desc:"Operations app for TXE Express, a courier and delivery company.",
-        descJa:"宅配・配送会社TXE Express向けの業務アプリ。",
-        actions:[{label:"visitSite",accent:true}] },
-      { icon:"polindo-logo.png", iconDark:"polindo-dark-mode-logo.png", tag:"Mobile", title:"PolindoHC",
-        desc:"Internal mobile app for PT Polindo Utama — employees browse, register for, and track upcoming company activities and events.",
-        descJa:"PT Polindo Utama向けの社内モバイルアプリ。社員が会社のイベントや活動を閲覧・登録・管理できる。",
+      { tag:"Logistics PWA", title:"Courier Operations",
+        desc:"Operations app for a courier company: shipment tracking, delivery status and a finance dashboard.",
+        descJa:"宅配会社の業務アプリ。荷物の追跡、配送状況の管理、売上ダッシュボードを備える。",
         actions:[{label:"learnMore",accent:true}] },
-      { icon:"prevented-ocean-plastic-logo.png", iconDark:"prevented-ocean-plastic-dark-mode-logo.png", tag:"Mobile", badge:"inProgress", title:"POP App",
-        desc:"Paper-to-digital operations platform for Prevented Ocean Plastic — covering intake, production, sampling, QC, and shipment across all roles.",
-        descJa:"Prevented Ocean Plasticの業務をデジタル化するプラットフォーム。受入・生産・サンプリング・品質管理・出荷を全役職にわたってカバー。",
+      { tag:"Mobile", title:"Employee Events",
+        desc:"Internal app where employees browse company events, register and track the ones they joined.",
+        descJa:"社内イベントの閲覧、参加登録、参加予定の確認ができる社員向けアプリ。",
         actions:[{label:"learnMore",accent:true}] },
-      { icon:"eralink-indonesia-logo.png", tag:"Web", title:"Itinerary Generator",
-        desc:"Web app for building and sharing travel itineraries, made for a private client.",
-        descJa:"旅程の作成と共有ができるWebアプリ。個人クライアント向けに制作。",
+      { tag:"Mobile", badge:"inProgress", title:"Recycling Operations",
+        desc:"Paper-to-digital operations for a recycling plant, from material intake to shipment.",
+        descJa:"リサイクル工場の紙の業務を電子化するアプリ。原料の受け入れから出荷までを扱う。",
+        actions:[{label:"learnMore",accent:true}] },
+      { tag:"Web", title:"Itinerary Generator",
+        desc:"Internal web app for drafting, sharing and exporting customer travel itineraries.",
+        descJa:"お客様向けの旅程を作成・共有・書き出しできる社内向けWebアプリ。",
         actions:[{label:"learnMore",accent:true}] },
     ],
     school: [
       { tag:"Web", title:"Learn!", desc:"Kids learning site with video lessons and quizzes, with streaks and rewards to keep them coming back.",
         descJa:"動画レッスンとクイズを備えた子ども向け学習サイト。ストリークと報酬で継続を促進。", actions:[{label:"visit",accent:true}] },
       { tag:"Web", title:"Last Minute", desc:"Online course platform where students can attend classes and peer-to-peer video call.",
-        descJa:"学生が授業に参加し、P2Pビデオ通話ができるオンライン学習プラットフォーム。", actions:[{label:"github",muted:true}] },
+        descJa:"学生が授業に参加し、P2Pビデオ通話ができるオンライン学習プラットフォーム。", actions:[{label:"github",accent:true}] },
       { tag:"Game", title:"Let Me Rest", desc:"Pixel-art browser minigame, also packaged for mobile.",
         descJa:"ピクセルアートのブラウザミニゲーム。モバイル版もあり。", actions:[{label:"play",accent:true}] },
       { tag:"ML", title:"Sporocarp Classifier", desc:"Image classifier that tells edible mushrooms from poisonous ones, with a live demo on Hugging Face.",
@@ -90,5 +91,5 @@ window.MK_DATA = {
   },
 
   // text-tile fallback colors (match the site's onerror swap)
-  fallback: { "Cutling":["#4ECBA3","#1a1a1a"], "Itinerary.id":["#3D5A6C","#fff"], "TXE Express":["#023B72","#fff"], "PolindoHC":["#214384","#f3b335"], "POP App":["#00B4D8","#fff"], "Itinerary Generator":["#FAFAFA","#09090B"] },
+  fallback: { "Cutling":["#4ECBA3","#1a1a1a"], "Itinerary.id":["#3D5A6C","#fff"], "Courier Operations":["#16181c","#f7f8fa"], "Employee Events":["#16181c","#f7f8fa"], "Recycling Operations":["#16181c","#f7f8fa"], "Itinerary Generator":["#16181c","#f7f8fa"] },
 };

@@ -33,4 +33,4 @@ Open **`index.html`** to run it. It's a real page: scroll-in choreography, curso
 
 ## What's intentionally simplified
 
-This is a UI kit, not the production app: links are inert (`href="#"`), there's no loading overlay, no device-orientation tilt, and only EN/JA are wired (the real site also does Korean & Indonesian). The visual + interaction fidelity is the point.
+This is a UI kit, not the production app: links are inert (`href="#"`), there's no device-orientation tilt, and only EN/JA are wired (the real site also does Korean & Indonesian). The visual + interaction fidelity is the point.
