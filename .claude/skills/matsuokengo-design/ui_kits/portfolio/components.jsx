@@ -83,7 +83,7 @@ function CardImage({ p, featured }) {
   }
   return (
     <div className="card-image icon">
-      <img src={"../../assets/" + p.icon} alt={p.title} onError={() => setFailed(true)} />
+      <img src={"../../../../../images/" + p.icon} alt={p.title} onError={() => setFailed(true)} />
     </div>
   );
 }

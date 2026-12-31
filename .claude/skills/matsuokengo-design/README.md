@@ -102,7 +102,7 @@ Almost icon-free by design — this is a text-and-mark language.
 - **No icon font, no icon library.** No Lucide/Heroicons/Font Awesome dependency. Hand-place inline `<svg>` only where unavoidable.
 - **House style for the rare UI icon:** 16×16, `fill="currentColor"`, filled for brand glyphs (e.g. GitHub mark, envelope) / 2px round-stroke for line glyphs (e.g. chevron). Match that if you must add one.
 - **The `→` arrow** on action links is a literal Unicode character — copy, not an icon.
-- **The "MK" monogram** is the brand mark: bold, `+0.05em` tracking, set in the system font, green in the favicon (`#00a068`). Nav logo + favicon. See `assets/favicon.svg`.
+- **The "MK" monogram** is the brand mark: bold, `+0.05em` tracking, set in Plus Jakarta Sans, green in the favicon (`#00a068`). Nav logo + favicon. See `assets/favicon.svg`.
 - **Default to no icon.** If you must add one, match the house style above and flag the substitution.
 
 ---
@@ -147,6 +147,6 @@ Brand the data graphics; never ship library defaults.
 - **`fonts/`** — self-hosted brand fonts (Plus Jakarta Sans variable + italic; IBM Plex Sans JP / KR static 400/500/700). Wired into `colors_and_type.css` as one per-character `font-family` chain. Works offline, no CDN.
 - **`assets/`** — the `MK` favicon (`favicon.svg`). The brand mark and nothing else; product logos are in the site repo's `images/`.
 - **`preview/`** — design-system specimen cards (color, type, components, motion).
-- **`ui_kits/portfolio/`** — one worked example of the grammar: an interactive recreation of matsuokengo.com (glow cards, scroll-in, locale toggle, 3D tilt). Modular `*.jsx` components (Nav, Hero, ProjectCard, GlowBorder, SectionBand, Footer) + its own README on how the motion is wired. Treat it as a reference build, not the spec.
+- **`ui_kits/portfolio/`** — one worked example of the grammar: an interactive recreation of matsuokengo.com (glow cards, scroll-in, locale toggle, 3D tilt). Modular `*.jsx` components (Nav, Hero, GlowButton, ProjectCard, Section, Research, Footer, BackToTop) + its own README on how the motion is wired. Treat it as a reference build, not the spec.
 
 > **Font note:** brand type is fully self-hosted from `fonts/`. The `@font-face` paths in `colors_and_type.css` are relative to project root, so they resolve from the UI kit too. Plus Jakarta Sans (Latin) + IBM Plex Sans JP/KR (Japanese/Korean), one chain that resolves per character.

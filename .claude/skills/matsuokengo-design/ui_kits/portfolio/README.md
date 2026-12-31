@@ -2,7 +2,7 @@
 
 A high-fidelity, interactive React recreation of **Kenneth Johannes Fang's** personal portfolio. Built by reading the original source (`kengomatsuo/kengomatsuo`: `index.html`, `style.css`, `script.js`, `locales/`), not from screenshots — so the motion is reproduced, not approximated.
 
-Open **`index.html`** to run it. It's a real page: scroll-in choreography, cursor-tracking conic glow borders, 3D card tilt, and a working **EN / 日本 language toggle** that re-types every string — the alias and "Client Work" heading retype through a simulated macOS **Live Conversion** IME (romaji → hiragana → kanji), exactly like the live site.
+Open **`index.html`** to run it. It's a real page: scroll-in choreography, cursor-tracking conic glow borders, 3D card tilt, and a working **EN / 日本 language toggle** that re-types the hero alias, its sub-line and the section titles — the alias and "Client Work" heading retype through a simulated macOS **Live Conversion** IME (romaji → hiragana → kanji), exactly like the live site.
 
 ## Files
 
@@ -33,4 +33,4 @@ Open **`index.html`** to run it. It's a real page: scroll-in choreography, curso
 
 ## What's intentionally simplified
 
-This is a UI kit, not the production app: links are inert (`href="#"`), there's no device-orientation tilt, and only EN/JA are wired (the real site also does Korean & Indonesian). The visual + interaction fidelity is the point.
+This is a UI kit, not the production app: the project cards' links are inert (`href="#"`), there's no device-orientation tilt, and only EN/JA are wired (the real site also does Korean & Indonesian). The visual + interaction fidelity is the point.
