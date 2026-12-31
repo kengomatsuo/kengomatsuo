@@ -64,7 +64,7 @@ Plain, modest, concrete. Describe what a thing **is** and what it **does**, then
 ### Cards — the signature surface
 - 24px radius, `overflow: hidden`, flex column. The border is **not** a plain line — it's a `conic-gradient` painted into the `border-box` (page color fills the `padding-box`), so a brighter highlight can travel around the perimeter.
 - **Resting:** barely-there glow edge, no shadow (light) / subtle border (dark).
-- **Hover:** soft low shadow appears, the card lifts (`translateY(-6px) scale(1.02)`), **3D-tilts** toward the cursor (`perspective(800px)`, max ≈±12°/±6°), the inner image scales ~1.05, and the glow highlight tracks the pointer's X around the border. Tags **invert** (transparent → filled muted ground, text → page color).
+- **Hover:** soft low shadow appears, the card lifts (`translateY(-6px) scale(1.02)`), **3D-tilts** toward the cursor (`perspective(800px)`, max ±6°/±3°, less on a card wider than 200px), the inner image scales ~1.05, and the glow highlight tracks the pointer's X around the border. Tags **invert** (transparent → filled muted ground, text → page color).
 
 ### Motion — the "not-so-minimal" part
 The principles, not the exact frame counts (see the UI kit for rAF math):
@@ -74,7 +74,7 @@ The principles, not the exact frame counts (see the UI kit for rAF math):
 - **The glow sweep.** Card/button borders "power on" (glow 0→1 over ~0.7s) on first appearance, then continuously follow the mouse via rAF lerp loops that **stop themselves** when motion settles (no idle rAF).
 - **3D tilt** is pointer-driven on desktop, device-orientation-driven on mobile; disabled on `(hover: none)`.
 - **No loading screen.** The entrance starts as soon as the page is parsed; images below the first card load lazily.
-- **The IME signature.** When the locale is ja/ko/id, strings can **delete and retype themselves** in the target language, simulating macOS Live Conversion (romaji → hiragana → kanji → confirm). The single most distinctive brand moment — use it where a language switch happens.
+- **The IME signature.** When the locale is ja/ko, strings can **delete and retype themselves** in the target language, simulating macOS Live Conversion (romaji → hiragana → kanji → confirm); Indonesian scrambles into place. The single most distinctive brand moment — use it where a language switch happens.
 - **Easing vocabulary:** `cubic-bezier(0.16, 1, 0.3, 1)` for entrances; `cubic-bezier(0.25, 0.46, 0.45, 0.94)` for image/tag transitions; plain `ease` for color/opacity micro-transitions (~0.15s). **No bounces, no springs, no infinite loops.** Always respect `prefers-reduced-motion`.
 
 ### Hover / press

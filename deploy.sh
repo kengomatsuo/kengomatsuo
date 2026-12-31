@@ -103,7 +103,7 @@ find "$DIST" -name "*.svg" ! -name "stya-*" -print0 | xargs -0 bunx svgo --confi
 
 # Upload straight to the Cloudflare Pages project `kengomatsuo` (matsuokengo.com). Its git hook watches the old GitHub
 # repo, which stopped getting pushes when origin moved to GitLab, so a branch push never reached the site.
-CLOUDFLARE_ACCOUNT_ID=a1727a82ac81158c3badc1225786b9ef bunx wrangler pages deploy "$DIST" \
+CLOUDFLARE_ACCOUNT_ID=a1727a82ac81158c3badc1225786b9ef bunx wrangler@4.169.1 pages deploy "$DIST" \
   --project-name kengomatsuo --branch gh-pages --commit-hash "$(git rev-parse HEAD)" --commit-dirty=true
 rm -rf "$DIST"
 
