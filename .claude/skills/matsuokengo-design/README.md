@@ -83,7 +83,7 @@ The principles, not the exact frame counts (see the UI kit for rAF math):
 - **No separate press state** — interactions are hover-and-release; the physicality comes from the tilt, not a click-shrink.
 
 ### Borders, radius, shadow
-- **Radius:** `24px` for large surfaces (cards, buttons; full circle for a back-to-top), `4px` for tags/badges. Nothing in between.
+- **Radius:** `24px` for large surfaces (cards, buttons; full circle for a back-to-top), `4px` for tags/badges, full pill (`999px`) for chips and the language toggle. Nothing in between.
 - **Borders:** 1px hairlines in `--border`; the *expressive* borders are the conic-gradient ones.
 - **Shadows:** only on card hover, never at rest. Soft, low, large-radius, low-opacity. No elevation-shadow system — lean on borders + whitespace.
 - **No glassmorphism / backdrop-blur.** Surfaces are opaque. The only alpha is inside glow gradients and hover shadows.
