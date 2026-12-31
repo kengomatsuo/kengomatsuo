@@ -2,7 +2,7 @@
 
 A high-fidelity, interactive React recreation of **Kenneth Johannes Fang's** personal portfolio. Built by reading the original source (`kengomatsuo/kengomatsuo`: `index.html`, `style.css`, `script.js`, `locales/`), not from screenshots — so the motion is reproduced, not approximated.
 
-To run it, serve the repo root (`python3 -m http.server`) and open `/.claude/skills/matsuokengo-design/ui_kits/portfolio/`; from `file://` Chrome refuses to load the `.jsx` files. It's a real page: scroll-in choreography, cursor-tracking conic glow borders, 3D card tilt, and a working **EN / 日本 language toggle** (the kit's own; the live site picks its language at load) that deletes and re-types the hero alias, its sub-line and the section titles — the alias and "Client Work" heading retype through a simulated macOS **Live Conversion** IME (romaji → hiragana → kanji), like the live site.
+To run it, serve the repo root (`python3 -m http.server`) and open `/.claude/skills/matsuokengo-design/ui_kits/portfolio/`; from `file://` Chrome refuses to load the `.jsx` files. It's a real page: scroll-in choreography, cursor-tracking conic glow borders, 3D card tilt, and a working **EN / 日本 language toggle** (the kit's own; the live site picks its language at load) that deletes and re-types the hero alias, its sub-line and the Personal, Client Work and School titles — the alias and "Client Work" heading retype through a simulated macOS **Live Conversion** IME (romaji → hiragana → kanji), like the live site.
 
 ## Files
 
