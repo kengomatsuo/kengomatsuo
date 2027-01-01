@@ -7,13 +7,13 @@ function App() {
   const P = MK_DATA.projects;
   return (
     <React.Fragment>
-      <Nav t={t} lang={lang} setLang={setLang} />
+      <Nav lang={lang} setLang={setLang} />
       <main>
         <Hero t={t} lang={lang} />
-        <Section id="personal" title={t.sections.personal} items={P.personal} t={t} lang={lang} />
-        <Section id="client-work" title={t.sections.work} alt items={P.work} t={t} lang={lang} imeKey="sections.work" />
-        <Section id="school" title={t.sections.school} slim items={P.school} t={t} lang={lang} />
-        <Research t={t} />
+        <Section id="personal" name="personal" items={P.personal} lang={lang} />
+        <Section id="client-work" name="work" alt items={P.work} lang={lang} />
+        <Section id="school" name="school" slim items={P.school} lang={lang} />
+        <Research t={t} lang={lang} />
       </main>
       <BackToTop />
       <Footer />

@@ -1,0 +1,56 @@
+/* A text while it is typed, on the site and in the design kit:
+   <any><span class="typing-room"><span>text</span><span>typed</span></span></any>
+   The text lies unseen and holds the room; the typed one is laid over it, so nothing it
+   shows moves anything else. At rest the element holds its text alone.
+   Where a press changes the language (the kit), retype lays the new text between the two to
+   measure it, then sets the room's size, and the text that holds it is clipped to that. */
+
+/* A label is one row as wide as its text. */
+.typing-room {
+  display: inline-grid;
+  grid-template: 100% / 100%;
+  position: relative;
+  white-space: nowrap;
+}
+
+/* A text of several rows is as wide as its element. */
+:is(p, h3) > .typing-room {
+  display: grid;
+  white-space: inherit;
+}
+
+.typing-room > :not(:last-child) {
+  overflow: clip;
+  visibility: hidden;
+}
+
+.typing-room > :not(:first-child) {
+  position: absolute;
+}
+
+:is(p, h3) > .typing-room > :not(:first-child) {
+  inset-inline: 0;
+}
+
+.typing-room > :last-child {
+  inset: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Scrambled letters can need a row more than the text they settle into. */
+:lang(id).card-desc > .typing-room > :last-child {
+  overflow: clip;
+}
+
+.ime-composing {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* In the line but without width: an emptied text keeps its line, and no word wraps for it. */
+.ime-cursor {
+  display: inline-block;
+  width: 0;
+  user-select: none;
+  pointer-events: none;
+}

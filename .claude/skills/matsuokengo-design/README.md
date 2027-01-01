@@ -120,7 +120,7 @@ The system is built for an animated, responsive, dark-mode website, but it also 
 Author the artifact as one static HTML file that links `colors_and_type.css`, then render with headless Chromium:
 
 ```
-chromium --headless=new --disable-gpu --no-pdf-header-footer \
+~/.claude/scripts/headless-chrome --headless=new --disable-gpu --no-pdf-header-footer \
   --virtual-time-budget=15000 --print-to-pdf=out.pdf "file://<abs>/poster.html"
 ```
 

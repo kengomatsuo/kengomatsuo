@@ -1,8 +1,23 @@
 /* matsuokengo.com UI kit — components */
 const { useRef: useRefC, useEffect: useEffectC, useState: useStateC } = React;
 
+/* ── Typed ── a text that retypes itself when the language changes, through the frames
+   named `ime` in Japanese. React renders the first text; after that retype owns it. ── */
+function Typed({ as: Tag = "span", lang, of, ime, ...rest }) {
+  const ref = useRefC(null);
+  const text = of(MK_DATA[lang]);
+  const [first] = useStateC(text);
+  const shown = useRefC(text);
+  useEffectC(() => {
+    if (shown.current === text) return;
+    shown.current = text;
+    retype(ref.current, text, lang === "ja" ? MK_DATA.ime[ime] : null, imeDelay);
+  }, [text]);
+  return <Tag ref={ref} {...rest}>{first}</Tag>;
+}
+
 /* ── Nav with EN/JA language toggle ── */
-function Nav({ t, lang, setLang }) {
+function Nav({ lang, setLang }) {
   const [scrolled, setScrolled] = useStateC(false);
   useEffectC(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -14,11 +29,9 @@ function Nav({ t, lang, setLang }) {
       <a href="#" className="nav-logo">MK</a>
       <div className="nav-right">
         <ul className="nav-links">
-          <li><a href="#personal">{t.nav.personal}</a></li>
-          <li><a href="#client-work">{t.nav.work}</a></li>
-          <li><a href="#school">{t.nav.school}</a></li>
-          <li><a href="#research">{t.nav.research}</a></li>
-          <li><a href="#contact">{t.nav.contact}</a></li>
+          {[["personal", "personal"], ["client-work", "work"], ["school", "school"], ["research", "research"], ["contact", "contact"]].map(([id, name]) => (
+            <li key={id}><Typed as="a" href={"#" + id} lang={lang} of={(t) => t.nav[name]} /></li>
+          ))}
         </ul>
         <div className="lang-toggle" role="group" aria-label="Language">
           <button className={lang==="en"?"active":""} onClick={() => setLang("en")}>EN</button>
@@ -40,31 +53,17 @@ function GlowButton({ children, href, accent }) {
   );
 }
 
-/* ── Hero ── retypes name-alias + sub on locale change ── */
+/* ── Hero ── */
 function Hero({ t, lang }) {
-  const aliasRef = useRefC(null);
-  const subRef = useRefC(null);
-  const first = useRefC(true);
-  useEffectC(() => {
-    const alias = aliasRef.current, sub = subRef.current;
-    if (first.current) { first.current = false; if(alias) alias.textContent = t.hero.alias; if(sub) sub.textContent = t.hero.sub; return; }
-    if (lang === "ja") {
-      imeRetype(alias, MK_DATA.ime.alias, t.hero.alias);
-      typeOut(sub, t.hero.sub);
-    } else {
-      typeOut(alias, t.hero.alias);
-      typeOut(sub, t.hero.sub);
-    }
-  }, [lang]);
   return (
     <section id="hero">
       <div className="hero-inner">
-        <h1 className="appear visible">{t.hero.name}</h1>
-        <p className="hero-alias appear visible" ref={aliasRef}></p>
-        <p className="hero-sub appear visible" ref={subRef}></p>
-        <div className="hero-links appear visible">
+        <h1>{t.hero.name}</h1>
+        <Typed as="p" className="hero-alias" lang={lang} of={(t) => t.hero.alias} ime="alias" />
+        <Typed as="p" className="hero-sub" lang={lang} of={(t) => t.hero.sub} ime="sub" />
+        <div className="hero-links">
           <GlowButton href="https://github.com/kengomatsuo"><GitHubIcon/> {t.hero.github}</GlowButton>
-          <GlowButton href="mailto:kenneth@matsuokengo.com"><MailIcon/> {t.hero.email}</GlowButton>
+          <GlowButton href="mailto:kenneth@matsuokengo.com"><MailIcon/> <Typed lang={lang} of={(t) => t.hero.email} /></GlowButton>
         </div>
       </div>
     </section>
@@ -72,10 +71,10 @@ function Hero({ t, lang }) {
 }
 
 /* ── Card image (icon tile, text fallback, or placeholder) ── */
-function CardImage({ p, featured }) {
+function CardImage({ p, lang }) {
   const [failed, setFailed] = useStateC(false);
   if (p.placeholder) {
-    return <div className="card-image text placeholder">{p._placeholderLabel}</div>;
+    return <Typed as="div" className="card-image text placeholder" lang={lang} of={(t) => t.badge[p.placeholder]} />;
   }
   if (failed || !p.icon) {
     const [bg, fg] = (MK_DATA.fallback[p.title] || ["#f0f0f0", "#111"]);
@@ -89,26 +88,24 @@ function CardImage({ p, featured }) {
 }
 
 /* ── Project card ── */
-function ProjectCard({ p, t, lang, featured }) {
+function ProjectCard({ p, lang, featured }) {
   const ref = useGlowTilt({ tilt: true });
-  const desc = lang === "ja" && p.descJa ? p.descJa : p.desc;
-  const placeholderLabel = p.placeholder ? t.badge[p.placeholder] : null;
   return (
     <div className={"card-wrap" + (featured ? " featured" : "")}>
       <article ref={ref} className="project-card glow-border">
-        <CardImage p={{ ...p, _placeholderLabel: placeholderLabel }} featured={featured} />
+        <CardImage p={p} lang={lang} />
         <div className="card-body">
           <div className="card-meta">
             {p.tag && <span className="card-tag">{p.tag}</span>}
-            {p.badge && <span className="card-badge">{t.badge[p.badge]}</span>}
+            {p.badge && <Typed className="card-badge" lang={lang} of={(t) => t.badge[p.badge]} />}
           </div>
           <h3 className="card-title">{p.title}</h3>
-          <p className="card-desc">{desc}</p>
+          <Typed as="p" className="card-desc" lang={lang} of={(t) => (t === MK_DATA.ja && p.descJa) || p.desc} />
           <div className="card-actions">
-            {p.actions.map((a, i) => a.static
-              ? <span key={i} className="card-link muted">{t.links[a.label]}</span>
-              : <a key={i} href="#" className={"card-link" + (a.muted ? " muted" : "")}>{t.links[a.label]}</a>
-            )}
+            {p.actions.map((a, i) => (
+              <Typed key={i} as={a.static ? "span" : "a"} href={a.static ? null : "#"} className={"card-link" + (a.muted ? " muted" : "")}
+                     lang={lang} of={(t) => t.links[a.label]} />
+            ))}
           </div>
         </div>
       </article>
@@ -117,22 +114,14 @@ function ProjectCard({ p, t, lang, featured }) {
 }
 
 /* ── Section band + grid ── */
-function Section({ id, title, alt, slim, items, t, lang, imeKey }) {
+function Section({ id, name, alt, slim, items, lang }) {
   const ref = useAppear();
-  const titleRef = useRefC(null);
-  const firstT = useRefC(true);
-  useEffectC(() => {
-    const el = titleRef.current; if (!el) return;
-    if (firstT.current) { firstT.current = false; el.textContent = title; return; }
-    if (lang === "ja" && imeKey && MK_DATA.ime[imeKey]) imeRetype(el, MK_DATA.ime[imeKey], title);
-    else typeOut(el, title);
-  }, [lang]);
   return (
     <section id={id} className={"band" + (alt ? " alt" : "")}>
       <div className="section-inner">
-        <h2 className="section-title appear" ref={(n)=>{ref.current=n; titleRef.current=n;}}></h2>
+        <h2 className="section-title appear" ref={ref}><Typed lang={lang} of={(t) => t.sections[name]} ime={"sections." + name} /></h2>
         <div className={"project-grid" + (slim ? " slim" : "")}>
-          {items.map((p, i) => <ProjectCard key={p.title + lang} p={p} t={t} lang={lang} featured={p.featured} />)}
+          {items.map((p) => <ProjectCard key={p.title} p={p} lang={lang} featured={p.featured} />)}
         </div>
       </div>
     </section>
@@ -140,17 +129,17 @@ function Section({ id, title, alt, slim, items, t, lang, imeKey }) {
 }
 
 /* ── Research ── */
-function Research({ t }) {
+function Research({ t, lang }) {
   const ref = useAppear();
   return (
     <section id="research" className="band alt">
       <div className="section-inner">
-        <h2 className="section-title">{t.sections.research}</h2>
+        <h2 className="section-title"><Typed lang={lang} of={(t) => t.sections.research} /></h2>
         <div className="pub appear" ref={ref}>
           <h3 className="pub-title">{t.research.title}</h3>
           <p className="pub-authors">{t.research.authors}</p>
           <p className="pub-venue">{t.research.venue}</p>
-          <a className="card-link" href="https://ieeexplore.ieee.org/document/11291883" target="_blank" rel="noopener">{t.research.link}</a>
+          <Typed as="a" className="card-link" href="https://ieeexplore.ieee.org/document/11291883" target="_blank" rel="noopener" lang={lang} of={(t) => t.research.link} />
         </div>
       </div>
     </section>
@@ -184,7 +173,7 @@ function BackToTop() {
   }, []);
   return (
     <button id="back-to-top" className={vis ? "visible" : ""} aria-label="Back to top"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>
+            onClick={() => window.scrollTo(0, 0)}>
       <ChevronUp/>
     </button>
   );

@@ -63,19 +63,6 @@ export const SHIKAKU_IME = [
   ["資格", ""],   // enter → confirm
 ];
 
-// 連絡 — renraku
-export const RENRAKU_IME = [
-  ["", "r"],
-  ["", "れ"],       // re
-  ["", "れn"],      // n
-  ["", "れんr"],    // r → n resolved to ん
-  ["", "れんら"],   // ra
-  ["", "れんらk"],  // k
-  ["", "れんらく"], // ku
-  ["", "連絡"],     // live conversion → candidate
-  ["連絡", ""],     // enter → confirm
-];
-
 // クライアント案件 — kuraianto anken
 export const CLIENT_WORK_IME = [
   ["", "k"],

@@ -176,7 +176,7 @@
   letter-spacing: var(--track-title);
 }
 
-.mk-h3 {                 /* card titles, publication titles */
+.mk-h3 {                 /* card titles */
   font-size: 0.9375rem;
   font-weight: var(--weight-semibold);
   letter-spacing: -0.01em;

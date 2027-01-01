@@ -7,26 +7,47 @@ INDEXNOW_KEY="d7ce4f4fe449416395bb2e9858f827e9"
 rm -rf "$DIST"
 mkdir -p "$DIST"
 
+# Self-hosted webfonts: subset + convert to woff2 fresh from source (build-fonts.sh),
+# so the deployed fonts always match the texts.
+MK_FONTS_OUT="$DIST/fonts" bash build-fonts.sh
+
 # Minify CSS and JS to temp files
-bunx lightningcss-cli --minify style.css -o /tmp/_min.css
-bunx terser script.js --compress --mangle -o /tmp/_min.js
+bunx lightningcss-cli --minify style.css -o "$DIST/style.css"
+bunx lightningcss-cli --minify typing-room.css -o /tmp/_room.css
+bunx terser locales/strings.js script.js --compress --mangle -o /tmp/_min.js
 
-# Inline both into a single HTML file
+# Inline them into a single HTML file, with the Latin font as bytes: a browser decodes a font
+# named by a URL, even a data: one, after the first layout, whose rows would then change;
+# a FontFace made from bytes is ready at once.
 python3 - <<'EOF'
-import re
+import base64, re
 
-css  = open('/tmp/_min.css').read()
+def put(pattern, text):
+    global html
+    html, n = re.subn(pattern, lambda _: text, html)
+    assert n == 1, f'{pattern}: {n} matches in index.html'
+
+css = open('_dist/style.css').read() + open('/tmp/_room.css').read()
+rules = re.findall(r'@font-face\{[^}]*fonts/PlusJakartaSans\.woff2[^}]*\}', css)
+assert len(rules) == 1, f'{len(rules)} rules for the Latin font'
+css  = css.replace(rules[0], '')
+face = base64.b64encode(open('_dist/fonts/PlusJakartaSans.woff2', 'rb').read()).decode()
 js   = open('/tmp/_min.js').read()
 html = open('index.html').read()
 
-html = re.sub(r'<link rel="stylesheet" href="style\.css" />', f'<style>{css}</style>', html)
-html = re.sub(r'<script src="script\.js"></script>', f'<script>{js}</script>', html)
+put(r'<link\s+rel="preload"\s+href="fonts/PlusJakartaSans\.woff2"[^>]*/>\s*',
+    f'<script>document.fonts.add(new FontFace("Plus Jakarta Sans",'
+    f'Uint8Array.from(atob("{face}"),c=>c.charCodeAt()),{{weight:"500 800"}}))</script>'
+    f'<noscript><style>{rules[0]}</style></noscript>')
+put(r'<link rel="stylesheet" href="style\.css" />', f'<style>{css}</style>')
+put(r'\s*<link rel="stylesheet" href="typing-room\.css" />', '')
+put(r'<script src="locales/strings\.js"></script>\s*', '')
+put(r'<script src="script\.js"></script>', f'<script>{js}</script>')
 
 open('_dist/index.html', 'w').write(html)
 EOF
 
-cp /tmp/_min.css "$DIST/style.css"
-rm -f /tmp/_min.css /tmp/_min.js
+rm -f /tmp/_room.css /tmp/_min.js
 
 # Copy remaining assets
 cp favicon.svg favicon.ico favicon-192.png CNAME robots.txt 404.html _headers llms.txt BingSiteAuth.xml "$DIST/"
@@ -48,10 +69,6 @@ for f in pathlib.Path(sys.argv[1]).rglob("*.html"):
     if "cloudflareinsights" not in t and "</head>" in t:
         f.write_text(t.replace("</head>", tag + "\n</head>", 1), encoding="utf-8")
 PY
-
-# Self-hosted webfonts: subset + convert to woff2 fresh from source (build-fonts.sh),
-# so the deployed fonts always match the current locales/ glyph set.
-MK_FONTS_OUT="$DIST/fonts" bash build-fonts.sh
 
 # Case-study screenshots are the content of those pages, so they get a bigger cap:
 # a dashboard or data table resized to 512px tall is unreadable. Long edge 1600px.
@@ -101,9 +118,12 @@ PYCODE
 # One svgo run over every file: a bunx start per file cost ~11 s each.
 find "$DIST" -name "*.svg" ! -name "stya-*" -print0 | xargs -0 bunx svgo --config svgo.config.js --quiet
 
+# A film needs the built site without publishing it.
+[ "$1" = --build-only ] && { echo "Built $DIST"; exit 0; }
+
 # Upload straight to the Cloudflare Pages project `kengomatsuo` (matsuokengo.com). Its git hook watches the old GitHub
 # repo, which stopped getting pushes when origin moved to GitLab, so a branch push never reached the site.
-CLOUDFLARE_ACCOUNT_ID=a1727a82ac81158c3badc1225786b9ef bunx wrangler@4.169.1 pages deploy "$DIST" \
+CLOUDFLARE_ACCOUNT_ID=a1727a82ac81158c3badc1225786b9ef bunx wrangler@4.177.0 pages deploy "$DIST" \
   --project-name kengomatsuo --branch gh-pages --commit-hash "$(git rev-parse HEAD)" --commit-dirty=true
 rm -rf "$DIST"
 

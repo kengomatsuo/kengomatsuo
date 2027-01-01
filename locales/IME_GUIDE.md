@@ -5,7 +5,9 @@ Animated transitions for Japanese strings simulate macOS Live Conversion: romaji
 ## Files
 
 - `locales/ja-ime.js` — all IME frame arrays, one export per string
-- `locales/ja.js` — imports frames, maps them to `data-i18n` keys via `IME_MAP`, runs the animation
+- `locales/strings.js` — every text of every language. `script.js` puts the visitor's in before the page is laid out, so every box fits its own text from the first frame. Run `bash build-fonts.sh` after changing a text
+- `locales/ja.js` — imports frames, maps them to `data-i18n` keys via `IME_MAP`, times each frame
+- `locales/retype.js` — shared by every locale: as a text comes into view, plays the frames over it while it lies unseen and holds the room (`typing-room.css`). Under reduced motion, or when the locale's file is not in by then, the text just fades in
 
 ## Frame format
 
@@ -74,4 +76,4 @@ All delays have a `×(0–1)` random component added for natural variance.
 
 ## Generic strings (no IME frames)
 
-Strings not in `IME_MAP` use a simple char-by-char typewriter effect controlled by `TYPE_MIN`/`TYPE_MAX` (total duration budget divided evenly across characters). This is intentional for short strings where the IME simulation would be invisible.
+Strings not in `IME_MAP` use a simple char-by-char typewriter effect controlled by `TYPE_MIN`/`TYPE_MAX` in `retype.js` (total duration budget divided evenly across characters). This is intentional for short strings where the IME simulation would be invisible.

@@ -1,71 +1,50 @@
-const LANG = (() => {
-  const l = (
-    Intl.DateTimeFormat().resolvedOptions().locale ||
-    navigator?.languages[0] ||
-    navigator.language ||
-    ""
-  )
-    .split("-")[0]
-    .toLowerCase();
-  // alert("Datetime:" + Intl.DateTimeFormat().resolvedOptions().locale);
-  // alert("Languages:" + navigator.languages);
-  // alert("Language:" + navigator.language);
-  // alert("Language (split):" + l);
-  return ["ja", "id", "ko"].includes(l) ? l : null;
-})();
+// LANG, its typing and the page's classes come from the head of index.html, which shows
+// the whole page if anything here throws.
+let play;
+if (LANG) {
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.textContent = STRINGS[LANG][el.dataset.i18n];
+  });
+  // Cutling's site has no Korean.
+  if (LANG !== "ko")
+    document.querySelector('a[href="https://cutling.matsuokengo.com/"]').href += `${LANG}/`;
+  typing.then((module) => {
+    play = module.default;
+  });
+  root.classList.remove("loading");
+}
+
+// The one place an element enters: its fade and the typing of its texts are set in the same
+// frame and wait the same delay. Typing that has not loaded by then is left out.
+function show(el) {
+  el.classList.add("visible");
+  if (!play) return;
+  const delay = (parseFloat(el.style.getPropertyValue("--appear-delay")) || 0) * 1000;
+  const texts = el.matches("[data-i18n]") ? [el] : el.querySelectorAll("[data-i18n]");
+  texts.forEach((text) => play(text, STRINGS[LANG][text.dataset.i18n], delay));
+}
 
 document.addEventListener("DOMContentLoaded", () => {
-  const localeReady = LANG ? import(`/locales/${LANG}.js`) : null;
-  // alert("Locale ready:" + localeReady);
-
   const loadTime = Date.now();
   // Hero sequence ends at ~100ms settle + 280ms last element + 900ms animation
   const HERO_DONE = 550;
 
-  // Groups card wrappers by section grid so whole section fires together
-  const cardGroups = new Map();
-
   const appearObserver = new IntersectionObserver(
     (entries) => {
-      const toShow = [];
-      entries.forEach(({ target, isIntersecting }) => {
-        if (!isIntersecting) return;
-        const group = cardGroups.get(target);
-        if (group) {
-          // First card in this section seen — fire entire group
-          group.forEach((t) => {
-            appearObserver.unobserve(t);
-            toShow.push(t);
-          });
-          cardGroups.delete(target);
-          group.forEach((t) => cardGroups.delete(t));
-        } else {
-          appearObserver.unobserve(target);
-          toShow.push(target);
-        }
-      });
-      if (!toShow.length) return;
-      const wait = Math.max(0, HERO_DONE - (Date.now() - loadTime));
-      setTimeout(
-        () =>
-          requestAnimationFrame(() => {
-            toShow.forEach((t) => t.classList.add("visible"));
-          }),
-        wait,
+      // The first card seen brings its whole grid.
+      const seen = new Set(
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .flatMap(({ target }) => [
+            ...(target.closest(".project-grid")?.children ?? [target]),
+          ]),
       );
+      seen.forEach((el) => appearObserver.unobserve(el));
+      const wait = Math.max(0, HERO_DONE - (Date.now() - loadTime));
+      setTimeout(() => requestAnimationFrame(() => seen.forEach(show)), wait);
     },
     { threshold: 0.08, rootMargin: "0px 0px -20px 0px" },
   );
-
-  function appear(el, delay = 0, y = 18) {
-    if (!el) return;
-    if (!el.classList.contains("appear")) {
-      el.classList.add("appear");
-      if (y !== 18) el.style.setProperty("--appear-y", y + "px");
-    }
-    if (delay) el.style.setProperty("--appear-delay", delay + "s");
-    appearObserver.observe(el);
-  }
 
   const orientationTargets = [];
 
@@ -176,15 +155,8 @@ document.addEventListener("DOMContentLoaded", () => {
       card.style.setProperty("--card-light-angle", home + "deg");
     }).observe(card);
 
-    const gridIndex = Array.from(card.parentNode.children).indexOf(card);
-    const wrapper = document.createElement("div");
-    wrapper.style.display = "flex";
-    if (card.classList.contains("project-card--featured"))
-      wrapper.classList.add("project-card--featured");
-    card.parentNode.insertBefore(wrapper, card);
-    wrapper.appendChild(card);
-    card.style.flex = "1";
-    appear(wrapper, 0.15 + gridIndex * 0.1, 22);
+    const wrapper = card.parentNode;
+    appearObserver.observe(wrapper);
 
     if (!window.matchMedia("(hover: none)").matches) {
       wrapper.addEventListener("mousemove", (e) =>
@@ -226,12 +198,6 @@ document.addEventListener("DOMContentLoaded", () => {
       window.addEventListener("deviceorientation", handleOrientation);
     }
   }
-
-  // Map each wrapper to its full grid group so the whole section fires at once
-  document.querySelectorAll(".project-grid").forEach((grid) => {
-    const wrappers = Array.from(grid.children);
-    wrappers.forEach((w) => cardGroups.set(w, wrappers));
-  });
 
   document.querySelectorAll(".hero-btn").forEach((btn, index) => {
     function cornerAngle() {
@@ -296,40 +262,11 @@ document.addEventListener("DOMContentLoaded", () => {
   requestAnimationFrame(() =>
     setTimeout(() => {
       // Nav slides down, then hero content rises up
-      setTimeout(
-        () => document.querySelector("nav").classList.add("visible"),
-        0,
-      );
-      setTimeout(
-        () => document.querySelector("#hero h1").classList.add("visible"),
-        60,
-      );
-      setTimeout(
-        () => document.querySelector(".hero-alias").classList.add("visible"),
-        120,
-      );
-      setTimeout(
-        () => document.querySelector(".hero-sub").classList.add("visible"),
-        200,
-      );
-      setTimeout(
-        () => document.querySelector(".hero-links").classList.add("visible"),
-        310,
-      );
-      setTimeout(async () => {
-        if (!localeReady) return;
-        const { default: apply } = await localeReady;
-        apply();
-      }, 310 + 950);
+      document.querySelectorAll("nav, #hero .appear").forEach(show);
 
-      // Section titles — already have appear in HTML, just observe
-      document.querySelectorAll(".section-title").forEach((el) => appear(el));
-
-      // Research pub — appears after its section title
-      document.querySelectorAll(".pub").forEach((el) => appear(el, 0.15));
-
-      // Footer — already has appear in HTML, just observe
-      appear(document.querySelector("footer"));
+      document
+        .querySelectorAll(".section-title, .pub, footer")
+        .forEach((el) => appearObserver.observe(el));
 
       // Navbar scroll class + back-to-top visibility
       const nav = document.querySelector("nav");
@@ -342,7 +279,7 @@ document.addEventListener("DOMContentLoaded", () => {
       onScroll();
 
       backToTop.addEventListener("click", () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo(0, 0);
       });
     }, 100),
   );

@@ -6,6 +6,7 @@
   @keyframes e2{0%,12%{left:6px}88%,100%{left:calc(100% - 28px)}}
   .e1{animation:e1 2.4s cubic-bezier(0.16,1,0.3,1) infinite alternate}
   .e2{animation:e2 2.4s cubic-bezier(0.25,0.46,0.45,0.94) infinite alternate}
+  @media (prefers-reduced-motion:reduce){.dot{animation:none}}
 </style></head>
 <body><div class="card">
   <span class="eyebrow">Easing vocabulary — no bounce, no spring, no idle loops</span>

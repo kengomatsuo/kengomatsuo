@@ -1,7 +1,9 @@
 /* ── Brand fonts (self-hosted, subset woff2 — see build-fonts.sh) ──────
    One font-family chain resolves per character: Latin → Plus Jakarta Sans,
-   Japanese → IBM Plex Sans JP, Korean → IBM Plex Sans KR. font-display:block
-   keeps the text in its chosen font during the initial font load. */
+   Japanese → IBM Plex Sans JP, Korean → IBM Plex Sans KR. deploy.sh hands the home
+   page its Latin font decoded. A CJK font is used only if it is in by the first
+   frames (optional): a later one would change the rows under the reader, so the
+   system's own stays for that visit and the cached font serves the next. */
 @font-face {
   font-family: "Plus Jakarta Sans";
   src: url("fonts/PlusJakartaSans.woff2") format("woff2");
@@ -14,42 +16,62 @@
   src: url("fonts/IBMPlexSansJP-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: block;
+  font-display: optional;
 }
 @font-face {
   font-family: "IBM Plex Sans JP";
   src: url("fonts/IBMPlexSansJP-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
-  font-display: block;
+  font-display: optional;
 }
 @font-face {
   font-family: "IBM Plex Sans JP";
   src: url("fonts/IBMPlexSansJP-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: block;
+  font-display: optional;
 }
 @font-face {
   font-family: "IBM Plex Sans KR";
   src: url("fonts/IBMPlexSansKR-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: block;
+  font-display: optional;
 }
 @font-face {
   font-family: "IBM Plex Sans KR";
   src: url("fonts/IBMPlexSansKR-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
-  font-display: block;
+  font-display: optional;
 }
 @font-face {
   font-family: "IBM Plex Sans KR";
   src: url("fonts/IBMPlexSansKR-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
-  font-display: block;
+  font-display: optional;
+}
+/* Apple's Korean font at the letter widths of IBM Plex Sans KR (892 to its 865), so the
+   rows are the same in either. Japanese letters are one em wide in every font. */
+@font-face {
+  font-family: "Apple Korean";
+  src: local("AppleSDGothicNeo-Regular");
+  font-weight: 400;
+  size-adjust: 103.1214%;
+}
+@font-face {
+  font-family: "Apple Korean";
+  src: local("AppleSDGothicNeo-Medium");
+  font-weight: 500;
+  size-adjust: 103.1214%;
+}
+@font-face {
+  font-family: "Apple Korean";
+  src: local("AppleSDGothicNeo-Bold");
+  font-weight: 700;
+  size-adjust: 103.1214%;
 }
 
 @property --card-glow {
@@ -120,11 +142,25 @@ html {
   color-scheme: light dark;
 }
 
+/* A page in one of these languages fetches no font of the other. */
+body:lang(ja) {
+  --cjk: "IBM Plex Sans JP";
+}
+
+body:lang(ko) {
+  --cjk: "IBM Plex Sans KR", "Apple Korean";
+}
+
+/* Set in the head of index.html, taken off by script.js once the texts are in. */
+.loading body {
+  display: none;
+}
+
 body {
+  --cjk: "IBM Plex Sans JP", "IBM Plex Sans KR";
   font-family:
     "Plus Jakarta Sans",
-    "IBM Plex Sans JP",
-    "IBM Plex Sans KR",
+    var(--cjk),
     -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
@@ -203,6 +239,13 @@ nav.scrolled {
   }
 }
 
+@media (width > 560px) {
+  .portfolio .nav-links a {
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 560px) {
   .portfolio {
     --nav-h: 89px;
@@ -229,7 +272,7 @@ nav.scrolled {
 
   .portfolio .nav-links a {
     display: grid;
-    place-items: center;
+    align-content: center;
     min-height: 44px;
     font-size: 0.75rem;
     line-height: 1.25;
@@ -362,6 +405,16 @@ section {
 
 /* ── Project Card ──────────────────────────────────── */
 
+/* Rises into view and takes the pointer, while the card inside it tilts. */
+.card-wrap {
+  --appear-y: 22px;
+  display: flex;
+}
+
+.card-wrap > .project-card {
+  flex: 1;
+}
+
 .project-card {
   border: 1px solid transparent;
   border-radius: var(--radius);
@@ -437,9 +490,8 @@ section {
 }
 
 .card-image--text {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  align-content: center;
+  text-align: center;
   font-size: 0.8125rem;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -512,6 +564,18 @@ section {
   gap: 0.375rem;
   flex-wrap: wrap;
   margin-bottom: 0.5rem;
+}
+
+.card-tag,
+.card-badge,
+.card-link {
+  white-space: nowrap;
+}
+
+/* Letters typed past the pill's room stay inside its border. */
+.card-tag,
+.card-badge {
+  overflow-x: clip;
 }
 
 .card-tag {
@@ -749,31 +813,42 @@ footer {
 
 /* ── Appear animations ─────────────────────────────── */
 
-.appear {
-  opacity: 0;
-  transform: translateY(var(--appear-y, 18px));
-  transition:
-    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
-    border-bottom-color 0.3s ease;
-  transition-delay: var(--appear-delay, 0s);
+/* Only a page with a running script is .staged (index.html); any other shows everything.
+   Unseen, yet painted from the first frame, not skipped as 0 is: from then on Chrome
+   keeps the font it drew with, so no late one moves a row. It waits in its own place:
+   Chrome puts a reload back by where an element is drawn, its transform included. */
+.staged .appear:not(.visible) {
+  opacity: 0.001;
 }
 
-.appear.visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media (scripting: none) {
-  .appear {
-    opacity: 1;
-    transform: none;
+@keyframes appear {
+  from {
+    opacity: 0.001;
+    transform: translateY(var(--appear-y, 18px));
   }
 }
 
+.appear.visible {
+  animation: appear 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--appear-delay, 0s) backwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .appear {
-    transition: opacity 0.3s ease;
+  html {
+    scroll-behavior: auto;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0.001;
+    }
+  }
+  .appear.visible {
+    animation: appear 0.3s ease backwards;
+  }
+  /* script.js writes the tilt inline. */
+  .project-card {
+    transform: none !important;
+  }
+  .project-card:hover .card-image img {
     transform: none;
   }
 }

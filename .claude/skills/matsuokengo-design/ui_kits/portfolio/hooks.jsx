@@ -81,50 +81,8 @@ function useAppear() {
   return ref;
 }
 
-/* removes the old text one character at a time, then types the new */
-function deleteThen(el, show, type) {
-  const rest = [...el.textContent];
-  const per = (280 + Math.random()*40) / Math.max(1, rest.length);
-  const del = () => {
-    if (!rest.length) return type();
-    rest.pop(); show(rest.join("")); setTimeout(del, per);
-  };
-  del();
-}
-
-/* ── IME retype: animates an element through Live-Conversion frames ── */
-function imeRetype(el, frames, finalText, onDone) {
-  let i = 0;
-  const show = (done, comp) => {
-    el.innerHTML = "";
-    el.appendChild(document.createTextNode(done));
-    if (comp) { const s = document.createElement("span"); s.className = "ime-composing"; s.textContent = comp; el.appendChild(s); }
-    const c = document.createElement("span"); c.className = "ime-cursor"; c.textContent = "|"; el.appendChild(c);
-  };
-  const step = () => {
-    if (i >= frames.length) { el.textContent = finalText; onDone && onDone(); return; }
-    const [done, comp] = frames[i];
-    show(done, comp);
-    const kanji = /[一-鿿]/.test(comp), kata = /[゠-ヿ]/.test(comp), romaji = /[a-z]$/.test(comp);
-    let delay = 35 + Math.random()*35;
-    if (kanji) delay = 70 + Math.random()*70;
-    else if (kata) delay = 42 + Math.random()*28;
-    else if (comp && !romaji) delay = 28 + Math.random()*28;
-    i++; setTimeout(step, delay);
-  };
-  deleteThen(el, show, step);
-}
-
-/* simple typewriter for non-IME strings */
-function typeOut(el, target, onDone) {
-  let n = 0; const total = Math.max(1, target.length); const per = 360 / total;
-  const show = (t) => { el.innerHTML = ""; el.appendChild(document.createTextNode(t)); const c=document.createElement("span"); c.className="ime-cursor"; c.textContent="|"; el.appendChild(c); };
-  const tick = () => {
-    if (n < target.length) { n++; show(target.slice(0,n)); setTimeout(tick, per*(0.3+Math.random()*1.2)); }
-    else { el.textContent = target; onDone && onDone(); }
-  };
-  deleteThen(el, show, tick);
-}
+// fetched as the page opens: on the first press they would freeze it and change the font mid-word
+Promise.allSettled([400, 500, 700].map((weight) => document.fonts.load(`${weight} 1em "IBM Plex Sans JP"`)));
 
 /* ── Icons (inline, currentColor — the brand's whole UI icon set) ── */
 const GitHubIcon = () => (
@@ -137,4 +95,4 @@ const ChevronUp = () => (
   <svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="2,9 7,4 12,9"/></svg>
 );
 
-Object.assign(window, { useGlowTilt, useAppear, imeRetype, typeOut, GitHubIcon, MailIcon, ChevronUp });
+Object.assign(window, { useGlowTilt, useAppear, GitHubIcon, MailIcon, ChevronUp });

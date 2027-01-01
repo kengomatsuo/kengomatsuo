@@ -3,13 +3,14 @@
 #
 # - Plus Jakarta Sans (Latin): variable .ttf -> Latin-subset variable woff2.
 # - IBM Plex Sans JP / KR (CJK): static weights subset down to ONLY the glyphs
-#   actually used by the matching locale files, then converted to woff2.
+#   the page, locales/ and the design kit use, then converted to woff2.
 #
 # Source .ttf files live in the design skill; outputs are committed in fonts/
 # and shipped to Cloudflare Pages by deploy.sh.
 #
-# Re-run this whenever you add or change JP/KR text in locales/ — the CJK
-# subset is glyph-exact, so new characters won't render until regenerated.
+# Re-run this whenever you add or change JP/KR text: the CJK subset is
+# glyph-exact, and a missing character shows in the system's font.
+# deploy.sh runs it for the shipped files, but not for the ones in fonts/.
 set -e
 
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -28,28 +29,28 @@ PY="$VENV/bin/python"
 
 mkdir -p "$OUT"
 
-# Latin coverage for Plus Jakarta Sans: Basic Latin + Latin-1 + Latin Extended-A,
-# general punctuation (curly quotes, dashes, ellipsis), arrows (→), currency.
-LATIN_UNICODES="U+0000-00FF,U+0100-017F,U+2000-206F,U+2070-209F,U+20A0-20BF,U+2190-2193,U+2212,U+2022,U+25CF"
+# Latin coverage for Plus Jakarta Sans: Basic Latin + Latin-1, dashes, curly quotes,
+# bullet, ellipsis and arrows (→). Kept small: deploy.sh puts this file inside the home page.
+LATIN_UNICODES="U+0020-007E,U+00A0-00FF,U+2013,U+2014,U+2018-201D,U+2022,U+2026,U+2190-2193"
 
 echo "→ Plus Jakarta Sans (Latin, variable)"
 "$PYFTSUBSET" "$SRC/PlusJakartaSans-VariableFont_wght.ttf" \
   --unicodes="$LATIN_UNICODES" \
-  --layout-features='*' \
   --flavor=woff2 \
   --output-file="$OUT/PlusJakartaSans.woff2"
 
-# Extract the exact set of characters used by a language's locale files,
-# seeded with printable ASCII so the CJK face is self-sufficient for mixed text.
+# Extract the exact set of characters the texts use, less the other language's
+# (one file holds all of them), seeded with printable ASCII so the CJK face is
+# self-sufficient for mixed text.
 extract_glyphs() {
-  local out="$1"; shift
-  "$PY" - "$out" "$@" <<'PYEOF'
-import sys
-out = sys.argv[1]
+  local out="$1" other="$2"; shift 2
+  "$PY" - "$out" "$other" "$@" <<'PYEOF'
+import re, sys
+out, other = sys.argv[1:3]
 chars = set(chr(c) for c in range(0x20, 0x7F))  # printable ASCII seed
-for path in sys.argv[2:]:
+for path in sys.argv[3:]:
     with open(path, encoding="utf-8") as f:
-        chars.update(f.read())
+        chars.update(re.sub(other, "", f.read()))
 chars.discard("\n"); chars.discard("\r"); chars.discard("\t")
 with open(out, "w", encoding="utf-8") as f:
     f.write("".join(sorted(chars)))
@@ -59,8 +60,9 @@ PYEOF
 
 JA_TXT="/tmp/mk-fonts-ja.txt"
 KO_TXT="/tmp/mk-fonts-ko.txt"
-extract_glyphs "$JA_TXT" "$ROOT/locales/ja.js" "$ROOT/locales/ja-ime.js"
-extract_glyphs "$KO_TXT" "$ROOT/locales/ko.js" "$ROOT/locales/ko-ime.js"
+TEXTS=("$ROOT"/index.html "$ROOT"/locales/*.js "$SRC/../ui_kits/portfolio/data.js")
+extract_glyphs "$JA_TXT" '[ᄀ-ᇿㄱ-ㆎ가-힣]' "${TEXTS[@]}"
+extract_glyphs "$KO_TXT" '[぀-ヿ一-鿿]' "${TEXTS[@]}"
 
 # weight name -> file suffix used by IBM Plex static weights
 subset_cjk() {

@@ -21,6 +21,23 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="msvalidate.01" content="FA7BDECC7894EC9D5D739A52CA6E4BA1" />
     <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://matsuokengo.com/#person","name":"Kenneth Johannes Fang","alternateName":["Kenneth Fang","Matsuo Kengo"],"url":"https://matsuokengo.com/","jobTitle":"Software developer","email":"mailto:kenneth@matsuokengo.com","sameAs":["https://github.com/kengomatsuo","https://huggingface.co/matsuokengo","https://www.credly.com/users/kenneth-fang/badges"]},{"@type":"WebSite","@id":"https://matsuokengo.com/#site","name":"Kenneth Fang","alternateName":["Matsuo Kengo","matsuokengo.com"],"url":"https://matsuokengo.com/","publisher":{"@id":"https://matsuokengo.com/#person"}},{"@type":"MobileApplication","@id":"https://undirect.matsuokengo.com/#app","name":"Undirect","url":"https://undirect.matsuokengo.com/","image":"https://matsuokengo.com/images/undirect-app-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS, iPadOS, macOS","description":"Safari extension that helps block unwanted redirects and pop-ups on sites where you turn it on. Review the destinations it records.","sameAs":["https://apps.apple.com/app/id6810513194","https://github.com/kengomatsuo/undirect"],"author":{"@id":"https://matsuokengo.com/#person"}},{"@type":"MobileApplication","@id":"https://cutling.matsuokengo.com/#app","name":"Cutling","url":"https://cutling.matsuokengo.com/","image":"https://matsuokengo.com/images/cutling-app-icon.png","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS, iPadOS, macOS","description":"Clipboard manager for iPhone, iPad and Mac. Reuse saved text and images through the Cutling keyboard in supported fields on iPhone and iPad, or from the menu bar on Mac.","sameAs":["https://apps.apple.com/app/id6759476314"],"author":{"@id":"https://matsuokengo.com/#person"}}]}</script>
+    <script>
+      // Read before the body, so the page is laid out once: "loading" keeps it out of the
+      // layout until the visitor's texts are all in, and "staged" keeps each
+      // part unseen until its entrance. A script that throws takes neither off, so this does.
+      const root = document.documentElement;
+      root.classList.add("loading", "staged");
+      addEventListener("error", () => root.classList.remove("loading", "staged"));
+      const LANG = ["ja", "ko", "id"].find(
+        (lang) =>
+          lang ===
+          (Intl.DateTimeFormat().resolvedOptions().locale || navigator.language || "")
+            .split("-")[0]
+            .toLowerCase(),
+      );
+      if (LANG) root.lang = LANG;
+      const typing = LANG && import(`/locales/${LANG}.js`);
+    </script>
     <link
       rel="preload"
       href="fonts/PlusJakartaSans.woff2"
@@ -29,6 +46,7 @@
       crossorigin
     />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="typing-room.css" />
   </head>
   <body>
     <nav class="appear" style="--appear-y: -12px">
@@ -50,17 +68,17 @@
     <main>
       <section id="hero">
         <div class="hero-inner">
-          <h1 class="appear" style="--appear-y: 36px">Kenneth Johannes Fang</h1>
-          <p class="hero-alias appear" style="--appear-y: 24px" data-i18n="hero-alias">Matsuo Kengo</p>
+          <h1 class="appear" style="--appear-y: 36px; --appear-delay: 0.06s">Kenneth Johannes Fang</h1>
+          <p class="hero-alias appear" style="--appear-y: 24px; --appear-delay: 0.12s" data-i18n="hero-alias">Matsuo Kengo</p>
           <p
             class="hero-sub appear"
-            style="--appear-y: 20px"
+            style="--appear-y: 20px; --appear-delay: 0.2s"
             data-i18n="hero-sub"
           >
             Developer &amp; researcher building apps, tools, and things worth
             reading.
           </p>
-          <div class="hero-links appear" style="--appear-y: 16px">
+          <div class="hero-links appear" style="--appear-y: 16px; --appear-delay: 0.31s">
             <a
               href="https://github.com/kengomatsuo"
               class="hero-btn"
@@ -118,7 +136,8 @@
             Personal
           </h2>
           <div class="project-grid">
-            <article class="project-card project-card--featured">
+            <div class="card-wrap project-card--featured appear" style="--appear-delay: 0.15s">
+            <article class="project-card">
               <div class="card-image card-image--icon">
                 <picture>
                   <source
@@ -184,7 +203,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.25s">
             <article class="project-card">
               <div class="card-image card-image--icon">
                 <picture>
@@ -242,7 +263,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.35s">
             <article class="project-card">
               <div class="card-image card-image--text placeholder" data-i18n="img-coming-soon">
                 Coming Soon
@@ -270,7 +293,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.45s">
             <article class="project-card">
               <div class="card-image card-image--icon">
                 <picture>
@@ -309,7 +334,9 @@
                 </p>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.55s">
             <article class="project-card">
               <div
                 class="card-image card-image--text"
@@ -337,7 +364,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.65s">
             <article class="project-card">
               <div class="card-image card-image--brand">
                 <img
@@ -371,7 +400,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.75s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -411,11 +442,12 @@
                 </div>
               </div>
             </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ── Client Work ────────────────────────────── -->
+      <!-- ── Client Work────────────────────────────── -->
       <section id="client-work">
         <div class="section-inner">
           <h2
@@ -426,6 +458,7 @@
             Client Work
           </h2>
           <div class="project-grid">
+            <div class="card-wrap appear" style="--appear-delay: 0.15s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -465,7 +498,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.25s">
             <article class="project-card">
               <div class="card-image card-image--phone">
                 <picture>
@@ -505,7 +540,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.35s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -550,7 +587,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.45s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -590,7 +629,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.55s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -630,7 +671,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.65s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -670,7 +713,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.75s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -710,7 +755,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.85s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -750,7 +797,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.95s">
             <article class="project-card">
               <div class="card-image">
                 <picture>
@@ -790,11 +839,12 @@
                 </div>
               </div>
             </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ── School ─────────────────────────────────── -->
+      <!-- ── School─────────────────────────────────── -->
       <section id="school">
         <div class="section-inner">
           <h2
@@ -805,6 +855,7 @@
             School
           </h2>
           <div class="project-grid project-grid--slim">
+            <div class="card-wrap appear" style="--appear-delay: 0.15s">
             <article class="project-card">
               <div class="card-body">
                 <div class="card-meta">
@@ -827,7 +878,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.25s">
             <article class="project-card">
               <div class="card-body">
                 <div class="card-meta">
@@ -849,7 +902,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.35s">
             <article class="project-card">
               <div class="card-body">
                 <div class="card-meta">
@@ -871,7 +926,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.45s">
             <article class="project-card">
               <div class="card-body">
                 <div class="card-meta">
@@ -901,11 +958,12 @@
                 </div>
               </div>
             </article>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- ── Research ───────────────────────────────── -->
+      <!-- ── Research───────────────────────────────── -->
       <section id="research">
         <div class="section-inner">
           <h2
@@ -915,7 +973,7 @@
           >
             Research
           </h2>
-          <div class="pub appear" style="--appear-y: 16px">
+          <div class="pub appear" style="--appear-y: 16px; --appear-delay: 0.15s">
             <h3 class="pub-title">
               Client-Based Learning and Zero-Knowledge Proof Implementation in
               Social Media Recommendation Systems
@@ -949,6 +1007,7 @@
             Certifications
           </h2>
           <div class="project-grid project-grid--slim">
+            <div class="card-wrap appear" style="--appear-delay: 0.15s">
             <article class="project-card">
               <div class="card-body">
                 <div class="card-meta">
@@ -963,7 +1022,9 @@
                 </p>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.25s">
             <article class="project-card">
               <div class="card-body">
                 <div class="card-meta">
@@ -988,7 +1049,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.35s">
             <article class="project-card">
               <div class="card-body">
                 <div class="card-meta">
@@ -1013,7 +1076,9 @@
                 </div>
               </div>
             </article>
+            </div>
 
+            <div class="card-wrap appear" style="--appear-delay: 0.45s">
             <article class="project-card">
               <div class="card-body">
                 <div class="card-meta">
@@ -1026,6 +1091,7 @@
                 </p>
               </div>
             </article>
+            </div>
           </div>
         </div>
       </section>
@@ -1062,6 +1128,11 @@
         <span class="footer-copy">© 2026</span>
       </div>
     </footer>
+    <script>
+      // English is whole here, so it is laid out while the other languages' texts arrive.
+      if (!LANG) root.classList.remove("loading");
+    </script>
+    <script src="locales/strings.js"></script>
     <script src="script.js"></script>
   </body>
 </html>

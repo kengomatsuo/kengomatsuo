@@ -5,7 +5,7 @@
 *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; cursor:default; }
 a,button,[role="button"],summary { cursor:pointer; }
 
-html { scroll-behavior:smooth; background:var(--bg); color-scheme:light dark; }
+html { scroll-behavior:smooth; scroll-padding-top:var(--nav-h); background:var(--bg); color-scheme:light dark; }
 body {
   font-family:var(--font-sans);
   background:var(--bg); color:var(--text);
@@ -25,7 +25,7 @@ nav.mk-nav.scrolled { border-bottom-color:var(--border); }
 .nav-logo { font-weight:700; font-size:.9375rem; letter-spacing:.05em; color:var(--text); }
 .nav-right { display:flex; align-items:center; gap:1.25rem; }
 .nav-links { list-style:none; display:flex; gap:1.75rem; }
-.nav-links a { font-size:.8125rem; color:var(--muted); transition:color .15s; }
+.nav-links a { font-size:.8125rem; color:var(--muted); text-align:center; white-space:nowrap; transition:color .15s; }
 .nav-links a:hover { color:var(--text); }
 .lang-toggle {
   display:flex; gap:2px; border:1px solid var(--border); border-radius:999px; padding:2px;
@@ -36,14 +36,30 @@ nav.mk-nav.scrolled { border-bottom-color:var(--border); }
   transition:background .2s, color .2s;
 }
 .lang-toggle button.active { background:var(--text); color:var(--bg); }
-@media (max-width:520px){ .nav-links{gap:1rem} .nav-links a{font-size:.75rem} }
+@media (max-width:560px){
+  :root { --nav-h:89px; }
+  nav.mk-nav { gap:.5rem; }
+  .nav-logo { display:grid; place-items:center; flex:0 0 2.25rem; min-height:44px; }
+  .nav-right { flex:1; min-width:0; gap:.5rem; }
+  .nav-links { flex:1; min-width:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; }
+  .nav-links a {
+    display:grid; align-content:center; min-height:44px;
+    font-size:.75rem; line-height:1.25; white-space:normal; overflow-wrap:anywhere;
+  }
+  /* a label fills its column, so a retype leaves its width alone */
+  .nav-links .typing-room > :not(:first-child) { inset-inline:0; }
+  /* side by side, the two buttons leave the links too narrow for a word at 320px */
+  .lang-toggle { flex-direction:column; }
+}
 
 /* ── Hero ────────────────────────────────── */
 #hero { padding:clamp(4.5rem,12vw,8rem) var(--pad-x) clamp(3rem,8vw,5rem); }
 .hero-inner { max-width:var(--max-w); margin:0 auto; }
 #hero h1 { font-size:clamp(2.25rem,6vw,3.75rem); font-weight:700; letter-spacing:-.03em; line-height:1.08; margin-bottom:1rem; }
-.hero-alias { font-size:clamp(.875rem,2vw,1rem); font-weight:500; color:var(--accent); letter-spacing:.02em; margin-bottom:1rem; }
-.hero-sub { font-size:clamp(1rem,2.5vw,1.125rem); color:var(--muted); max-width:480px; margin-bottom:2rem; line-height:1.55; }
+/* a paragraph that retypes has rows of whole pixels: Chrome holds the scroll in whole pixels,
+   so a text that grew by a fraction would move the page under the reader by one and back */
+.hero-alias { font-size:clamp(.875rem,2vw,1rem); font-weight:500; color:var(--accent); letter-spacing:.02em; margin-bottom:1rem; line-height:round(1.6em,1px); }
+.hero-sub { font-size:clamp(1rem,2.5vw,1.125rem); color:var(--muted); max-width:480px; margin-bottom:2rem; line-height:round(1.55em,1px); }
 .hero-links { display:flex; gap:.625rem; flex-wrap:wrap; }
 .hero-btn {
   display:inline-flex; align-items:center; gap:.375rem; padding:.5rem 1rem;
@@ -82,7 +98,7 @@ section.alt { background:var(--bg-alt); }
 .project-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:1rem; }
 .project-grid.slim { grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
 .card-wrap { display:flex; }
-@media (min-width:580px){ .card-wrap.featured{ grid-column:span 2; } }
+@media (min-width:580px){ .card-wrap.featured{ grid-column:span 2; } .card-wrap.featured .card-image{ aspect-ratio:21/9; } }
 
 .project-card {
   border:1px solid transparent; border-radius:var(--radius); overflow:hidden;
@@ -93,11 +109,10 @@ section.alt { background:var(--bg-alt); }
 @media (prefers-color-scheme:dark){ .project-card:hover{ box-shadow:0 4px 18px rgba(0,0,0,.35); } }
 
 .card-image { width:100%; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; overflow:hidden; }
-.card-wrap.featured .card-image { aspect-ratio:21/9; }
 .card-image.icon { background:var(--surface); }
 .card-image.icon img { width:auto; height:100%; max-width:60%; object-fit:contain; padding:1.5rem; transition:transform .4s cubic-bezier(.25,.46,.45,.94); }
 .project-card:hover .card-image.icon img { transform:scale(1.05); }
-.card-image.text { font-size:.8125rem; font-weight:500; letter-spacing:.02em; }
+.card-image.text { align-content:center; font-size:.8125rem; font-weight:500; letter-spacing:.02em; }
 .card-image.placeholder { background:var(--placeholder); color:var(--muted); }
 
 .card-body { padding:1rem 1.125rem 1.25rem; display:flex; flex-direction:column; flex:1; }
@@ -110,8 +125,11 @@ section.alt { background:var(--bg-alt); }
 .project-card:hover .card-tag { background:var(--muted); border-color:transparent; color:var(--bg); }
 .card-badge { font-size:.6875rem; font-weight:600; border-radius:4px; padding:.15em .5em; background:var(--badge-progress-bg); color:var(--badge-progress-text); }
 .card-title { font-size:.9375rem; font-weight:600; letter-spacing:-.01em; margin-bottom:.375rem; }
-.card-desc { font-size:.8125rem; color:var(--muted); line-height:1.55; margin-bottom:.875rem; flex:1; }
+.card-desc { font-size:.8125rem; color:var(--muted); line-height:round(1.55em,1px);margin-bottom:.875rem; flex:1; }
 .card-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+/* here only the Japanese links need a second row: both languages take it, so a retype adds none */
+@media (max-width:359px){ .card-actions{ max-width:15rem; } }
+.card-tag, .card-badge, .card-link { white-space:nowrap; }
 .card-link { font-size:.8rem; font-weight:500; color:var(--accent); transition:opacity .15s; }
 .card-link.muted { color:var(--muted); }
 .card-link:hover { opacity:.7; }
@@ -133,13 +151,18 @@ footer.mk-footer { border-top:1px solid var(--border); padding:1.75rem var(--pad
 .footer-links a:hover { color:var(--text); }
 
 /* ── Appear ──────────────────────────────── */
-.appear { opacity:0; transform:translateY(var(--appear-y,18px)); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); transition-delay:var(--appear-delay,0s); }
-.appear.visible { opacity:1; transform:none; }
-@media (prefers-reduced-motion:reduce){ .appear{ transition:opacity .3s ease; transform:none; } }
-
-/* IME composing underline */
-.ime-composing { text-decoration:underline; text-underline-offset:3px; }
-.ime-cursor { color:var(--muted); }
+/* unseen, an element waits in its own place: Chrome puts a reload back by where it is drawn */
+.appear:not(.visible) { opacity:0; }
+@keyframes appear { from { opacity:0; transform:translateY(18px); } }
+.appear.visible { animation:appear .9s cubic-bezier(.16,1,.3,1); }
+@media (prefers-reduced-motion:reduce){
+  html { scroll-behavior:auto; }
+  @keyframes appear { from { opacity:0; } }
+  .appear.visible { animation:appear .3s ease; }
+  /* useGlowTilt writes the tilt inline */
+  .project-card { transform:none !important; }
+  .project-card:hover .card-image.icon img { transform:none; }
+}
 
 /* ── Back to top ─────────────────────────── */
 #back-to-top {
